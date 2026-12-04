@@ -7157,6 +7157,9 @@ components:
             included_segment_ids:
             - included_segment_ids
             - included_segment_ids
+            excluded_segment_ids:
+            - excluded_segment_ids
+            - excluded_segment_ids
           on_event:
             name: name
           when_not_in_audience: true
@@ -7260,11 +7263,23 @@ components:
           type: array
         action:
           description: "on_notification_action conditions: the notification action\
-            \ to branch on. Which actions apply depends on the sending node's channel."
+            \ to branch on. The sending node's channel must support it. New or changed\
+            \ conditions can't use not_received, not_clicked, or not_opened. Older\
+            \ Journeys may still store and return them."
           enum:
           - received
           - clicked
           - opened
+          - sent
+          - failed
+          - unsubscribed
+          - reported_as_spam
+          - hard_bounced
+          - suppressed
+          - replied
+          - not_received
+          - not_clicked
+          - not_opened
           type: string
         sending_node_id:
           description: "on_notification_action conditions: id of the sending node\
@@ -7288,7 +7303,9 @@ components:
           type: array
         entry_event_match_attributes:
           description: "event_trigger conditions: match incoming event properties\
-            \ against the journey's entry event. Only valid on event-triggered journeys."
+            \ against the journey's entry event. Only valid on event-triggered journeys.\
+            \ Each item must have entry_event_key and incoming_event_key, and both\
+            \ values must be non-empty strings."
           items:
             type: object
           nullable: true
@@ -7368,7 +7385,7 @@ components:
           nodes:
           - null
           - null
-          weight: 5.962133916683182
+          weight: 59.621339166831824
           id: id
         - condition:
             kind: segment_membership
@@ -7401,7 +7418,7 @@ components:
           nodes:
           - null
           - null
-          weight: 5.962133916683182
+          weight: 59.621339166831824
           id: id
         client_node_id: client_node_id
         iam_id: iam_id
@@ -7412,7 +7429,7 @@ components:
           duration_seconds: 17789868
           exits: true
         id: id
-        user_ttl_seconds: 1
+        user_ttl_seconds: 314780941
       properties:
         id:
           description: Server-assigned node UUID. Returned on reads. Required on update
@@ -7482,6 +7499,7 @@ components:
         user_ttl_seconds:
           description: "send_iam nodes: optional time-to-live for the in-app message,\
             \ in seconds."
+          maximum: 2147483647
           minimum: 1
           nullable: true
           type: integer
@@ -7545,7 +7563,7 @@ components:
         nodes:
         - null
         - null
-        weight: 5.962133916683182
+        weight: 59.621339166831824
         id: id
       properties:
         id:
@@ -7557,6 +7575,8 @@ components:
         weight:
           description: Branch weight for split_range nodes. Weights across a node's
             branches must sum to 100.
+          maximum: 100
+          minimum: 0
           type: number
         nodes:
           description: "Nodes run when this branch is taken, before flow converges\
@@ -7601,6 +7621,9 @@ components:
               included_segment_ids:
               - included_segment_ids
               - included_segment_ids
+              excluded_segment_ids:
+              - excluded_segment_ids
+              - excluded_segment_ids
             on_event:
               name: name
             when_not_in_audience: true
@@ -7661,7 +7684,7 @@ components:
             nodes:
             - null
             - null
-            weight: 5.962133916683182
+            weight: 59.621339166831824
             id: id
           - condition:
               kind: segment_membership
@@ -7694,7 +7717,7 @@ components:
             nodes:
             - null
             - null
-            weight: 5.962133916683182
+            weight: 59.621339166831824
             id: id
           client_node_id: client_node_id
           iam_id: iam_id
@@ -7705,7 +7728,7 @@ components:
             duration_seconds: 17789868
             exits: true
           id: id
-          user_ttl_seconds: 1
+          user_ttl_seconds: 314780941
         - annotation: annotation
           duration_seconds: 2527224
           relative_to: schedule_in_timezone
@@ -7753,7 +7776,7 @@ components:
             nodes:
             - null
             - null
-            weight: 5.962133916683182
+            weight: 59.621339166831824
             id: id
           - condition:
               kind: segment_membership
@@ -7786,7 +7809,7 @@ components:
             nodes:
             - null
             - null
-            weight: 5.962133916683182
+            weight: 59.621339166831824
             id: id
           client_node_id: client_node_id
           iam_id: iam_id
@@ -7797,7 +7820,7 @@ components:
             duration_seconds: 17789868
             exits: true
           id: id
-          user_ttl_seconds: 1
+          user_ttl_seconds: 314780941
         updated_at: updated_at
         name: name
         started_at: started_at
@@ -8084,7 +8107,7 @@ components:
             nodes:
             - null
             - null
-            weight: 5.962133916683182
+            weight: 59.621339166831824
             id: id
           - condition:
               kind: segment_membership
@@ -8117,7 +8140,7 @@ components:
             nodes:
             - null
             - null
-            weight: 5.962133916683182
+            weight: 59.621339166831824
             id: id
           client_node_id: client_node_id
           iam_id: iam_id
@@ -8128,7 +8151,7 @@ components:
             duration_seconds: 17789868
             exits: true
           id: id
-          user_ttl_seconds: 1
+          user_ttl_seconds: 314780941
         - annotation: annotation
           duration_seconds: 2527224
           relative_to: schedule_in_timezone
@@ -8176,7 +8199,7 @@ components:
             nodes:
             - null
             - null
-            weight: 5.962133916683182
+            weight: 59.621339166831824
             id: id
           - condition:
               kind: segment_membership
@@ -8209,7 +8232,7 @@ components:
             nodes:
             - null
             - null
-            weight: 5.962133916683182
+            weight: 59.621339166831824
             id: id
           client_node_id: client_node_id
           iam_id: iam_id
@@ -8220,7 +8243,7 @@ components:
             duration_seconds: 17789868
             exits: true
           id: id
-          user_ttl_seconds: 1
+          user_ttl_seconds: 314780941
         name: name
         description: description
         early_exit:
@@ -8229,6 +8252,9 @@ components:
               included_segment_ids:
               - included_segment_ids
               - included_segment_ids
+              excluded_segment_ids:
+              - excluded_segment_ids
+              - excluded_segment_ids
             on_event:
               name: name
             when_not_in_audience: true
@@ -8346,7 +8372,7 @@ components:
             nodes:
             - null
             - null
-            weight: 5.962133916683182
+            weight: 59.621339166831824
             id: id
           - condition:
               kind: segment_membership
@@ -8379,7 +8405,7 @@ components:
             nodes:
             - null
             - null
-            weight: 5.962133916683182
+            weight: 59.621339166831824
             id: id
           client_node_id: client_node_id
           iam_id: iam_id
@@ -8390,7 +8416,7 @@ components:
             duration_seconds: 17789868
             exits: true
           id: id
-          user_ttl_seconds: 1
+          user_ttl_seconds: 314780941
         - annotation: annotation
           duration_seconds: 2527224
           relative_to: schedule_in_timezone
@@ -8438,7 +8464,7 @@ components:
             nodes:
             - null
             - null
-            weight: 5.962133916683182
+            weight: 59.621339166831824
             id: id
           - condition:
               kind: segment_membership
@@ -8471,7 +8497,7 @@ components:
             nodes:
             - null
             - null
-            weight: 5.962133916683182
+            weight: 59.621339166831824
             id: id
           client_node_id: client_node_id
           iam_id: iam_id
@@ -8482,7 +8508,7 @@ components:
             duration_seconds: 17789868
             exits: true
           id: id
-          user_ttl_seconds: 1
+          user_ttl_seconds: 314780941
         name: name
         description: description
         early_exit:
@@ -8491,6 +8517,9 @@ components:
               included_segment_ids:
               - included_segment_ids
               - included_segment_ids
+              excluded_segment_ids:
+              - excluded_segment_ids
+              - excluded_segment_ids
             on_event:
               name: name
             when_not_in_audience: true
@@ -8605,7 +8634,7 @@ components:
               nodes:
               - null
               - null
-              weight: 5.962133916683182
+              weight: 59.621339166831824
               id: id
             - condition:
                 kind: segment_membership
@@ -8638,7 +8667,7 @@ components:
               nodes:
               - null
               - null
-              weight: 5.962133916683182
+              weight: 59.621339166831824
               id: id
             client_node_id: client_node_id
             iam_id: iam_id
@@ -8649,7 +8678,7 @@ components:
               duration_seconds: 17789868
               exits: true
             id: id
-            user_ttl_seconds: 1
+            user_ttl_seconds: 314780941
           - annotation: annotation
             duration_seconds: 2527224
             relative_to: schedule_in_timezone
@@ -8697,7 +8726,7 @@ components:
               nodes:
               - null
               - null
-              weight: 5.962133916683182
+              weight: 59.621339166831824
               id: id
             - condition:
                 kind: segment_membership
@@ -8730,7 +8759,7 @@ components:
               nodes:
               - null
               - null
-              weight: 5.962133916683182
+              weight: 59.621339166831824
               id: id
             client_node_id: client_node_id
             iam_id: iam_id
@@ -8741,7 +8770,7 @@ components:
               duration_seconds: 17789868
               exits: true
             id: id
-            user_ttl_seconds: 1
+            user_ttl_seconds: 314780941
           name: name
           description: description
           early_exit:
@@ -8750,6 +8779,9 @@ components:
                 included_segment_ids:
                 - included_segment_ids
                 - included_segment_ids
+                excluded_segment_ids:
+                - excluded_segment_ids
+                - excluded_segment_ids
               on_event:
                 name: name
               when_not_in_audience: true
@@ -8843,7 +8875,7 @@ components:
             nodes:
             - null
             - null
-            weight: 5.962133916683182
+            weight: 59.621339166831824
             id: id
           - condition:
               kind: segment_membership
@@ -8876,7 +8908,7 @@ components:
             nodes:
             - null
             - null
-            weight: 5.962133916683182
+            weight: 59.621339166831824
             id: id
           client_node_id: client_node_id
           iam_id: iam_id
@@ -8887,7 +8919,7 @@ components:
             duration_seconds: 17789868
             exits: true
           id: id
-          user_ttl_seconds: 1
+          user_ttl_seconds: 314780941
         - annotation: annotation
           duration_seconds: 2527224
           relative_to: schedule_in_timezone
@@ -8935,7 +8967,7 @@ components:
             nodes:
             - null
             - null
-            weight: 5.962133916683182
+            weight: 59.621339166831824
             id: id
           - condition:
               kind: segment_membership
@@ -8968,7 +9000,7 @@ components:
             nodes:
             - null
             - null
-            weight: 5.962133916683182
+            weight: 59.621339166831824
             id: id
           client_node_id: client_node_id
           iam_id: iam_id
@@ -8979,7 +9011,7 @@ components:
             duration_seconds: 17789868
             exits: true
           id: id
-          user_ttl_seconds: 1
+          user_ttl_seconds: 314780941
         name: name
         description: description
         early_exit:
@@ -8988,6 +9020,9 @@ components:
               included_segment_ids:
               - included_segment_ids
               - included_segment_ids
+              excluded_segment_ids:
+              - excluded_segment_ids
+              - excluded_segment_ids
             on_event:
               name: name
             when_not_in_audience: true
@@ -9090,7 +9125,7 @@ components:
           nodes:
           - null
           - null
-          weight: 5.962133916683182
+          weight: 59.621339166831824
           id: id
         - condition:
             kind: segment_membership
@@ -9123,7 +9158,7 @@ components:
           nodes:
           - null
           - null
-          weight: 5.962133916683182
+          weight: 59.621339166831824
           id: id
         client_node_id: client_node_id
         concurrency_key: concurrency_key
@@ -9134,7 +9169,7 @@ components:
         expiration:
           duration_seconds: 17789868
           exits: true
-        user_ttl_seconds: 1
+        user_ttl_seconds: 1294386359
       properties:
         client_node_id:
           description: "Optional client-assigned identifier, unique within the journey.\
@@ -9185,6 +9220,7 @@ components:
         user_ttl_seconds:
           description: "send_iam nodes: optional time-to-live for the in-app message,\
             \ in seconds."
+          maximum: 2147483647
           minimum: 1
           nullable: true
           type: integer
@@ -10301,12 +10337,13 @@ components:
     Notification_allOf:
       properties:
         send_after:
-          description: "Channel: All\nSchedule notification for future delivery. API\
-            \ defaults to UTC -1100\nExamples: All examples are the exact same date\
-            \ & time.\n\"Thu Sep 24 2015 14:00:00 GMT-0700 (PDT)\"\n\"September 24th\
-            \ 2015, 2:00:00 pm UTC-07:00\"\n\"2015-09-24 14:00:00 GMT-0700\"\n\"Sept\
-            \ 24 2015 14:00:00 GMT-0700\"\n\"Thu Sep 24 2015 14:00:00 GMT-0700 (Pacific\
-            \ Daylight Time)\"\nNote: SMS currently only supports send_after parameter.\n"
+          description: "Channel: All\nSchedule notification for future delivery. Must\
+            \ be no more than 30 days in the future. API defaults to UTC -1100\nExamples:\
+            \ All examples are the exact same date & time.\n\"Thu Sep 24 2015 14:00:00\
+            \ GMT-0700 (PDT)\"\n\"September 24th 2015, 2:00:00 pm UTC-07:00\"\n\"\
+            2015-09-24 14:00:00 GMT-0700\"\n\"Sept 24 2015 14:00:00 GMT-0700\"\n\"\
+            Thu Sep 24 2015 14:00:00 GMT-0700 (Pacific Daylight Time)\"\nNote: SMS\
+            \ currently only supports send_after parameter.\n"
           format: date-time
           nullable: true
           type: string
@@ -10492,10 +10529,21 @@ components:
         included_segment_ids:
         - included_segment_ids
         - included_segment_ids
+        excluded_segment_ids:
+        - excluded_segment_ids
+        - excluded_segment_ids
       nullable: true
       properties:
         included_segment_ids:
-          description: Exit when the user enters any of these segments.
+          description: The user exits the Journey when they belong to any included
+            segment and no excluded segments.
+          items:
+            type: string
+          type: array
+        excluded_segment_ids:
+          description: "If the user belongs to any excluded segment, this rule does\
+            \ not trigger an exit. The response omits this field when the list is\
+            \ empty."
           items:
             type: string
           type: array
@@ -10517,6 +10565,9 @@ components:
           included_segment_ids:
           - included_segment_ids
           - included_segment_ids
+          excluded_segment_ids:
+          - excluded_segment_ids
+          - excluded_segment_ids
         on_event:
           name: name
         when_not_in_audience: true

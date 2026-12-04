@@ -515,6 +515,7 @@ public class JourneyNode {
    /**
    * send_iam nodes: optional time-to-live for the in-app message, in seconds.
    * minimum: 1
+   * maximum: 2147483647
    * @return userTtlSeconds
   **/
   @javax.annotation.Nullable
