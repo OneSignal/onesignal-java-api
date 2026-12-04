@@ -118,7 +118,7 @@ public class JourneyCondition {
   private List<String> excludedSegmentIds = null;
 
   /**
-   * on_notification_action conditions: the notification action to branch on. Which actions apply depends on the sending node&#39;s channel.
+   * on_notification_action conditions: the notification action to branch on. The sending node&#39;s channel must support it. New or changed conditions can&#39;t use not_received, not_clicked, or not_opened. Older Journeys may still store and return them.
    */
   @JsonAdapter(ActionEnum.Adapter.class)
   public enum ActionEnum {
@@ -126,7 +126,27 @@ public class JourneyCondition {
     
     CLICKED("clicked"),
     
-    OPENED("opened");
+    OPENED("opened"),
+    
+    SENT("sent"),
+    
+    FAILED("failed"),
+    
+    UNSUBSCRIBED("unsubscribed"),
+    
+    REPORTED_AS_SPAM("reported_as_spam"),
+    
+    HARD_BOUNCED("hard_bounced"),
+    
+    SUPPRESSED("suppressed"),
+    
+    REPLIED("replied"),
+    
+    NOT_RECEIVED("not_received"),
+    
+    NOT_CLICKED("not_clicked"),
+    
+    NOT_OPENED("not_opened");
 
     private String value;
 
@@ -285,11 +305,11 @@ public class JourneyCondition {
   }
 
    /**
-   * on_notification_action conditions: the notification action to branch on. Which actions apply depends on the sending node&#39;s channel.
+   * on_notification_action conditions: the notification action to branch on. The sending node&#39;s channel must support it. New or changed conditions can&#39;t use not_received, not_clicked, or not_opened. Older Journeys may still store and return them.
    * @return action
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "on_notification_action conditions: the notification action to branch on. Which actions apply depends on the sending node's channel.")
+  @ApiModelProperty(value = "on_notification_action conditions: the notification action to branch on. The sending node's channel must support it. New or changed conditions can't use not_received, not_clicked, or not_opened. Older Journeys may still store and return them.")
 
   public ActionEnum getAction() {
     return action;
