@@ -24,6 +24,7 @@ import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import org.openapitools.jackson.nullable.JsonNullable;
 import java.io.Serializable;
 
 import com.google.gson.Gson;
@@ -65,6 +66,14 @@ public class ExportSubscriptionsRequestBody {
   @SerializedName(SERIALIZED_NAME_SEGMENT_NAME)
   private String segmentName;
 
+  public static final String SERIALIZED_NAME_SEGMENT_ID = "segment_id";
+  @SerializedName(SERIALIZED_NAME_SEGMENT_ID)
+  private String segmentId;
+
+  public static final String SERIALIZED_NAME_INCLUDE_UNSUBSCRIBED = "include_unsubscribed";
+  @SerializedName(SERIALIZED_NAME_INCLUDE_UNSUBSCRIBED)
+  private Boolean includeUnsubscribed;
+
   public ExportSubscriptionsRequestBody() { 
   }
 
@@ -83,11 +92,11 @@ public class ExportSubscriptionsRequestBody {
   }
 
    /**
-   * Additional fields that you wish to include. Currently supports location, country, rooted, notification_types, ip, external_user_id, web_auth, and web_p256.
+   * Additional columns to include in the CSV, added after the default columns. If omitted, the export contains only the default columns. Supported values: external_user_id, onesignal_id, location, country, rooted, ip, web_auth, web_p256, unsubscribed_at, notification_types, timezone_id, external_id, phone_number, test_subscription_name, as_id.
    * @return extraFields
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "Additional fields that you wish to include. Currently supports location, country, rooted, notification_types, ip, external_user_id, web_auth, and web_p256.")
+  @ApiModelProperty(value = "Additional columns to include in the CSV, added after the default columns. If omitted, the export contains only the default columns. Supported values: external_user_id, onesignal_id, location, country, rooted, ip, web_auth, web_p256, unsubscribed_at, notification_types, timezone_id, external_id, phone_number, test_subscription_name, as_id.")
 
   public List<String> getExtraFields() {
     return extraFields;
@@ -129,11 +138,11 @@ public class ExportSubscriptionsRequestBody {
   }
 
    /**
-   * Export all devices belonging to the segment.
+   * The name of a segment to filter the export. Only subscriptions that belong to this segment are included in the CSV. Cannot be sent with segment_id.
    * @return segmentName
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "Export all devices belonging to the segment.")
+  @ApiModelProperty(value = "The name of a segment to filter the export. Only subscriptions that belong to this segment are included in the CSV. Cannot be sent with segment_id.")
 
   public String getSegmentName() {
     return segmentName;
@@ -142,6 +151,52 @@ public class ExportSubscriptionsRequestBody {
 
   public void setSegmentName(String segmentName) {
     this.segmentName = segmentName;
+  }
+
+
+  public ExportSubscriptionsRequestBody segmentId(String segmentId) {
+    
+    this.segmentId = segmentId;
+    return this;
+  }
+
+   /**
+   * The ID of a segment to filter the export, as a UUID. Only subscriptions that belong to this segment are included in the CSV. Cannot be sent with segment_name. Omit both fields to export all subscriptions in the app.
+   * @return segmentId
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "The ID of a segment to filter the export, as a UUID. Only subscriptions that belong to this segment are included in the CSV. Cannot be sent with segment_name. Omit both fields to export all subscriptions in the app.")
+
+  public String getSegmentId() {
+    return segmentId;
+  }
+
+
+  public void setSegmentId(String segmentId) {
+    this.segmentId = segmentId;
+  }
+
+
+  public ExportSubscriptionsRequestBody includeUnsubscribed(Boolean includeUnsubscribed) {
+    
+    this.includeUnsubscribed = includeUnsubscribed;
+    return this;
+  }
+
+   /**
+   * Set to true to include unsubscribed subscriptions in the export. Defaults to false when segment_id or segment_name is provided, so segment-filtered exports only return subscribed subscriptions. Defaults to true when no segment is provided.
+   * @return includeUnsubscribed
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "Set to true to include unsubscribed subscriptions in the export. Defaults to false when segment_id or segment_name is provided, so segment-filtered exports only return subscribed subscriptions. Defaults to true when no segment is provided.")
+
+  public Boolean getIncludeUnsubscribed() {
+    return includeUnsubscribed;
+  }
+
+
+  public void setIncludeUnsubscribed(Boolean includeUnsubscribed) {
+    this.includeUnsubscribed = includeUnsubscribed;
   }
 
 
@@ -157,12 +212,25 @@ public class ExportSubscriptionsRequestBody {
     ExportSubscriptionsRequestBody exportSubscriptionsRequestBody = (ExportSubscriptionsRequestBody) o;
     return Objects.equals(this.extraFields, exportSubscriptionsRequestBody.extraFields) &&
         Objects.equals(this.lastActiveSince, exportSubscriptionsRequestBody.lastActiveSince) &&
-        Objects.equals(this.segmentName, exportSubscriptionsRequestBody.segmentName);
+        Objects.equals(this.segmentName, exportSubscriptionsRequestBody.segmentName) &&
+        Objects.equals(this.segmentId, exportSubscriptionsRequestBody.segmentId) &&
+        Objects.equals(this.includeUnsubscribed, exportSubscriptionsRequestBody.includeUnsubscribed);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(extraFields, lastActiveSince, segmentName);
+    return Objects.hash(extraFields, lastActiveSince, segmentName, segmentId, includeUnsubscribed);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -172,6 +240,8 @@ public class ExportSubscriptionsRequestBody {
     sb.append("    extraFields: ").append(toIndentedString(extraFields)).append("\n");
     sb.append("    lastActiveSince: ").append(toIndentedString(lastActiveSince)).append("\n");
     sb.append("    segmentName: ").append(toIndentedString(segmentName)).append("\n");
+    sb.append("    segmentId: ").append(toIndentedString(segmentId)).append("\n");
+    sb.append("    includeUnsubscribed: ").append(toIndentedString(includeUnsubscribed)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -197,6 +267,8 @@ public class ExportSubscriptionsRequestBody {
     openapiFields.add("extra_fields");
     openapiFields.add("last_active_since");
     openapiFields.add("segment_name");
+    openapiFields.add("segment_id");
+    openapiFields.add("include_unsubscribed");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
