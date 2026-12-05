@@ -73,11 +73,11 @@ public class CustomEventsRequest {
   }
 
    /**
-   * Get events
+   * Array of event objects to be recorded. Maximum size of each event&#39;s properties is under 2 KB. Maximum size of request is 1 MB.
    * @return events
   **/
   @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "")
+  @ApiModelProperty(required = true, value = "Array of event objects to be recorded. Maximum size of each event's properties is under 2 KB. Maximum size of request is 1 MB.")
 
   public List<CustomEvent> getEvents() {
     return events;

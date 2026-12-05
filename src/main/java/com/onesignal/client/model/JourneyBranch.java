@@ -129,6 +129,8 @@ public class JourneyBranch {
 
    /**
    * Branch weight for split_range nodes. Weights across a node&#39;s branches must sum to 100.
+   * minimum: 0
+   * maximum: 100
    * @return weight
   **/
   @javax.annotation.Nullable
