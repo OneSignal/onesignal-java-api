@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.20.0](https://github.com/OneSignal/onesignal-java-api/compare/v5.19.0...v5.20.0) (2026-12-07)
+
+### Features
+
+* add v5.20.0 package updates ([43e4799](https://github.com/OneSignal/onesignal-java-api/commit/43e4799dd656d46db5cb002a869fe4defd61d93c))
+* add v5.20.0 package updates ([#152](https://github.com/OneSignal/onesignal-java-api/issues/152)) ([c2b3c75](https://github.com/OneSignal/onesignal-java-api/commit/c2b3c757a0c77d77a603eef3412818293577be7b))
+
 ## [5.19.0](https://github.com/OneSignal/onesignal-java-api/compare/v5.18.0...v5.19.0) (2026-11-20)
 
 ### Features
