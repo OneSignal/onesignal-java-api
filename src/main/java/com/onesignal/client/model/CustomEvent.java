@@ -86,11 +86,11 @@ public class CustomEvent {
   }
 
    /**
-   * The identifier or name of the event. Maximum 128 characters.
+   * The identifier or name of the event. Maximum 512 bytes. Names are measured in bytes, so a name made of multi-byte characters reaches the limit sooner than its character count suggests.
    * @return name
   **/
   @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "The identifier or name of the event. Maximum 128 characters.")
+  @ApiModelProperty(required = true, value = "The identifier or name of the event. Maximum 512 bytes. Names are measured in bytes, so a name made of multi-byte characters reaches the limit sooner than its character count suggests.")
 
   public String getName() {
     return name;
