@@ -56,7 +56,7 @@ public class JourneyEventAttribute {
   private String key;
 
   /**
-   * Comparison operator.
+   * Comparison operator. New or changed conditions can&#39;t use before or after. Older Journeys may still store and return them.
    */
   @JsonAdapter(OperatorEnum.Adapter.class)
   public enum OperatorEnum {
@@ -163,11 +163,11 @@ public class JourneyEventAttribute {
   }
 
    /**
-   * Comparison operator.
+   * Comparison operator. New or changed conditions can&#39;t use before or after. Older Journeys may still store and return them.
    * @return operator
   **/
   @javax.annotation.Nonnull
-  @ApiModelProperty(required = true, value = "Comparison operator.")
+  @ApiModelProperty(required = true, value = "Comparison operator. New or changed conditions can't use before or after. Older Journeys may still store and return them.")
 
   public OperatorEnum getOperator() {
     return operator;
