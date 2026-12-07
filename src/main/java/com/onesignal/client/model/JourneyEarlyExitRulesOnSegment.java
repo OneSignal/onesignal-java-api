@@ -57,6 +57,10 @@ public class JourneyEarlyExitRulesOnSegment {
   @SerializedName(SERIALIZED_NAME_INCLUDED_SEGMENT_IDS)
   private List<String> includedSegmentIds = null;
 
+  public static final String SERIALIZED_NAME_EXCLUDED_SEGMENT_IDS = "excluded_segment_ids";
+  @SerializedName(SERIALIZED_NAME_EXCLUDED_SEGMENT_IDS)
+  private List<String> excludedSegmentIds = null;
+
   public JourneyEarlyExitRulesOnSegment() { 
   }
 
@@ -75,11 +79,11 @@ public class JourneyEarlyExitRulesOnSegment {
   }
 
    /**
-   * Exit when the user enters any of these segments.
+   * The user exits the Journey when they belong to any included segment and no excluded segments.
    * @return includedSegmentIds
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "Exit when the user enters any of these segments.")
+  @ApiModelProperty(value = "The user exits the Journey when they belong to any included segment and no excluded segments.")
 
   public List<String> getIncludedSegmentIds() {
     return includedSegmentIds;
@@ -88,6 +92,37 @@ public class JourneyEarlyExitRulesOnSegment {
 
   public void setIncludedSegmentIds(List<String> includedSegmentIds) {
     this.includedSegmentIds = includedSegmentIds;
+  }
+
+
+  public JourneyEarlyExitRulesOnSegment excludedSegmentIds(List<String> excludedSegmentIds) {
+    
+    this.excludedSegmentIds = excludedSegmentIds;
+    return this;
+  }
+
+  public JourneyEarlyExitRulesOnSegment addExcludedSegmentIdsItem(String excludedSegmentIdsItem) {
+    if (this.excludedSegmentIds == null) {
+      this.excludedSegmentIds = new ArrayList<>();
+    }
+    this.excludedSegmentIds.add(excludedSegmentIdsItem);
+    return this;
+  }
+
+   /**
+   * If the user belongs to any excluded segment, this rule does not trigger an exit. The response omits this field when the list is empty.
+   * @return excludedSegmentIds
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "If the user belongs to any excluded segment, this rule does not trigger an exit. The response omits this field when the list is empty.")
+
+  public List<String> getExcludedSegmentIds() {
+    return excludedSegmentIds;
+  }
+
+
+  public void setExcludedSegmentIds(List<String> excludedSegmentIds) {
+    this.excludedSegmentIds = excludedSegmentIds;
   }
 
 
@@ -101,12 +136,13 @@ public class JourneyEarlyExitRulesOnSegment {
       return false;
     }
     JourneyEarlyExitRulesOnSegment journeyEarlyExitRulesOnSegment = (JourneyEarlyExitRulesOnSegment) o;
-    return Objects.equals(this.includedSegmentIds, journeyEarlyExitRulesOnSegment.includedSegmentIds);
+    return Objects.equals(this.includedSegmentIds, journeyEarlyExitRulesOnSegment.includedSegmentIds) &&
+        Objects.equals(this.excludedSegmentIds, journeyEarlyExitRulesOnSegment.excludedSegmentIds);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(includedSegmentIds);
+    return Objects.hash(includedSegmentIds, excludedSegmentIds);
   }
 
   @Override
@@ -114,6 +150,7 @@ public class JourneyEarlyExitRulesOnSegment {
     StringBuilder sb = new StringBuilder();
     sb.append("class JourneyEarlyExitRulesOnSegment {\n");
     sb.append("    includedSegmentIds: ").append(toIndentedString(includedSegmentIds)).append("\n");
+    sb.append("    excludedSegmentIds: ").append(toIndentedString(excludedSegmentIds)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -137,6 +174,7 @@ public class JourneyEarlyExitRulesOnSegment {
     // a set of all properties/fields (JSON key names)
     openapiFields = new HashSet<String>();
     openapiFields.add("included_segment_ids");
+    openapiFields.add("excluded_segment_ids");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
