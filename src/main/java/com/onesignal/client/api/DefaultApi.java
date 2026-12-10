@@ -31,6 +31,7 @@ import com.onesignal.client.model.App;
 import com.onesignal.client.model.CopyTemplateRequest;
 import com.onesignal.client.model.CreateApiKeyRequest;
 import com.onesignal.client.model.CreateApiKeyResponse;
+import com.onesignal.client.model.CreateInAppMessageRequest;
 import com.onesignal.client.model.CreateJourneyRequest;
 import com.onesignal.client.model.CreateNotificationSuccessResponse;
 import com.onesignal.client.model.CreateSegmentConflictResponse;
@@ -52,6 +53,12 @@ import com.onesignal.client.model.GenericSuccessBoolResponse;
 import com.onesignal.client.model.GetNotificationHistoryRequestBody;
 import com.onesignal.client.model.GetSegmentSuccessResponse;
 import com.onesignal.client.model.GetSegmentsSuccessResponse;
+import com.onesignal.client.model.InAppMessageDeleteResponse;
+import com.onesignal.client.model.InAppMessageDetailResponse;
+import com.onesignal.client.model.InAppMessageIdResponse;
+import com.onesignal.client.model.InAppMessageListResponse;
+import com.onesignal.client.model.InAppMessageStatsResponse;
+import com.onesignal.client.model.InAppMessageStatusResponse;
 import com.onesignal.client.model.Journey;
 import com.onesignal.client.model.JourneyListResponse;
 import com.onesignal.client.model.JourneySchemaResponse;
@@ -67,6 +74,7 @@ import com.onesignal.client.model.OutcomesData;
 import com.onesignal.client.model.PropertiesBody;
 import com.onesignal.client.model.RateLimitError;
 import com.onesignal.client.model.Segment;
+import com.onesignal.client.model.SetInAppMessageEnabledRequest;
 import com.onesignal.client.model.StartLiveActivityRequest;
 import com.onesignal.client.model.StartLiveActivitySuccessResponse;
 import com.onesignal.client.model.SubscriptionBody;
@@ -74,6 +82,7 @@ import com.onesignal.client.model.TemplateResource;
 import com.onesignal.client.model.TemplatesListResponse;
 import com.onesignal.client.model.TransferSubscriptionRequestBody;
 import com.onesignal.client.model.UpdateApiKeyRequest;
+import com.onesignal.client.model.UpdateInAppMessageRequest;
 import com.onesignal.client.model.UpdateJourneyNodeRequest;
 import com.onesignal.client.model.UpdateJourneyRequest;
 import com.onesignal.client.model.UpdateLiveActivityRequest;
@@ -1240,6 +1249,161 @@ public class DefaultApi {
         return localVarCall;
     }
     /**
+     * Build call for createInAppMessage
+     * @param appId Your OneSignal App ID in UUID v4 format. (required)
+     * @param createInAppMessageRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createInAppMessageCall(String appId, CreateInAppMessageRequest createInAppMessageRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createInAppMessageRequest;
+
+        // create path and map variables
+        String localVarPath = "/apps/{app_id}/in_app_messages"
+            .replaceAll("\\{" + "app_id" + "\\}", localVarApiClient.escapeString(appId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        // Adds client sdk version header
+        localVarHeaderParams.put("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-java, version=5.20.0");
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "rest_api_key" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createInAppMessageValidateBeforeCall(String appId, CreateInAppMessageRequest createInAppMessageRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'appId' is set
+        if (appId == null) {
+            throw new ApiException("Missing the required parameter 'appId' when calling createInAppMessage(Async)");
+        }
+        
+        // verify the required parameter 'createInAppMessageRequest' is set
+        if (createInAppMessageRequest == null) {
+            throw new ApiException("Missing the required parameter 'createInAppMessageRequest' when calling createInAppMessage(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = createInAppMessageCall(appId, createInAppMessageRequest, _callback);
+        return localVarCall;
+
+    }
+
+    /**
+     * Create in-app message
+     * Create a custom HTML in-app message with a schedule, audience, and triggers. Returns the &#x60;id&#x60; of the new in-app message. The in-app message is shown full screen with no margin.
+     * @param appId Your OneSignal App ID in UUID v4 format. (required)
+     * @param createInAppMessageRequest  (required)
+     * @return InAppMessageIdResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
+     </table>
+     */
+    public InAppMessageIdResponse createInAppMessage(String appId, CreateInAppMessageRequest createInAppMessageRequest) throws ApiException {
+        ApiResponse<InAppMessageIdResponse> localVarResp = createInAppMessageWithHttpInfo(appId, createInAppMessageRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create in-app message
+     * Create a custom HTML in-app message with a schedule, audience, and triggers. Returns the &#x60;id&#x60; of the new in-app message. The in-app message is shown full screen with no margin.
+     * @param appId Your OneSignal App ID in UUID v4 format. (required)
+     * @param createInAppMessageRequest  (required)
+     * @return ApiResponse&lt;InAppMessageIdResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<InAppMessageIdResponse> createInAppMessageWithHttpInfo(String appId, CreateInAppMessageRequest createInAppMessageRequest) throws ApiException {
+        okhttp3.Call localVarCall = createInAppMessageValidateBeforeCall(appId, createInAppMessageRequest, null);
+        Type localVarReturnType = new TypeToken<InAppMessageIdResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create in-app message (asynchronously)
+     * Create a custom HTML in-app message with a schedule, audience, and triggers. Returns the &#x60;id&#x60; of the new in-app message. The in-app message is shown full screen with no margin.
+     * @param appId Your OneSignal App ID in UUID v4 format. (required)
+     * @param createInAppMessageRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createInAppMessageAsync(String appId, CreateInAppMessageRequest createInAppMessageRequest, final ApiCallback<InAppMessageIdResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createInAppMessageValidateBeforeCall(appId, createInAppMessageRequest, _callback);
+        Type localVarReturnType = new TypeToken<InAppMessageIdResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for createJourney
      * @param appId Your OneSignal App ID in UUID v4 format. (required)
      * @param createJourneyRequest  (required)
@@ -1252,6 +1416,7 @@ public class DefaultApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity. The error code journey-too-deeply-nested means that the journey nests branching steps too deeply for the API to represent. Use the dashboard to view or edit the journey. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
         <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
      </table>
@@ -1337,6 +1502,7 @@ public class DefaultApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity. The error code journey-too-deeply-nested means that the journey nests branching steps too deeply for the API to represent. Use the dashboard to view or edit the journey. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
         <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
      </table>
@@ -1359,6 +1525,7 @@ public class DefaultApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity. The error code journey-too-deeply-nested means that the journey nests branching steps too deeply for the API to represent. Use the dashboard to view or edit the journey. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
         <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
      </table>
@@ -1383,6 +1550,7 @@ public class DefaultApi {
         <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity. The error code journey-too-deeply-nested means that the journey nests branching steps too deeply for the API to represent. Use the dashboard to view or edit the journey. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
         <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
      </table>
@@ -2506,6 +2674,162 @@ public class DefaultApi {
         return localVarCall;
     }
     /**
+     * Build call for deleteInAppMessage
+     * @param appId Your OneSignal App ID in UUID v4 format. (required)
+     * @param inAppMessageId UUID of the in-app message to delete. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call deleteInAppMessageCall(String appId, String inAppMessageId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/apps/{app_id}/in_app_messages/{in_app_message_id}"
+            .replaceAll("\\{" + "app_id" + "\\}", localVarApiClient.escapeString(appId.toString()))
+            .replaceAll("\\{" + "in_app_message_id" + "\\}", localVarApiClient.escapeString(inAppMessageId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        // Adds client sdk version header
+        localVarHeaderParams.put("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-java, version=5.20.0");
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "rest_api_key" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call deleteInAppMessageValidateBeforeCall(String appId, String inAppMessageId, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'appId' is set
+        if (appId == null) {
+            throw new ApiException("Missing the required parameter 'appId' when calling deleteInAppMessage(Async)");
+        }
+        
+        // verify the required parameter 'inAppMessageId' is set
+        if (inAppMessageId == null) {
+            throw new ApiException("Missing the required parameter 'inAppMessageId' when calling deleteInAppMessage(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = deleteInAppMessageCall(appId, inAppMessageId, _callback);
+        return localVarCall;
+
+    }
+
+    /**
+     * Delete in-app message
+     * Permanently delete an in-app message by its UUID. Deletion cannot be undone. An in-app message used by a Journey cannot be deleted.
+     * @param appId Your OneSignal App ID in UUID v4 format. (required)
+     * @param inAppMessageId UUID of the in-app message to delete. (required)
+     * @return InAppMessageDeleteResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
+     </table>
+     */
+    public InAppMessageDeleteResponse deleteInAppMessage(String appId, String inAppMessageId) throws ApiException {
+        ApiResponse<InAppMessageDeleteResponse> localVarResp = deleteInAppMessageWithHttpInfo(appId, inAppMessageId);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Delete in-app message
+     * Permanently delete an in-app message by its UUID. Deletion cannot be undone. An in-app message used by a Journey cannot be deleted.
+     * @param appId Your OneSignal App ID in UUID v4 format. (required)
+     * @param inAppMessageId UUID of the in-app message to delete. (required)
+     * @return ApiResponse&lt;InAppMessageDeleteResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<InAppMessageDeleteResponse> deleteInAppMessageWithHttpInfo(String appId, String inAppMessageId) throws ApiException {
+        okhttp3.Call localVarCall = deleteInAppMessageValidateBeforeCall(appId, inAppMessageId, null);
+        Type localVarReturnType = new TypeToken<InAppMessageDeleteResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Delete in-app message (asynchronously)
+     * Permanently delete an in-app message by its UUID. Deletion cannot be undone. An in-app message used by a Journey cannot be deleted.
+     * @param appId Your OneSignal App ID in UUID v4 format. (required)
+     * @param inAppMessageId UUID of the in-app message to delete. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call deleteInAppMessageAsync(String appId, String inAppMessageId, final ApiCallback<InAppMessageDeleteResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = deleteInAppMessageValidateBeforeCall(appId, inAppMessageId, _callback);
+        Type localVarReturnType = new TypeToken<InAppMessageDeleteResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for deleteJourney
      * @param appId Your OneSignal App ID in UUID v4 format. (required)
      * @param journeyId UUID of the journey to delete. (required)
@@ -3305,6 +3629,7 @@ public class DefaultApi {
         <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity. The error code journey-too-deeply-nested means that the journey nests branching steps too deeply for the API to represent. Use the dashboard to view or edit the journey. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
         <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
      </table>
@@ -3398,6 +3723,7 @@ public class DefaultApi {
         <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity. The error code journey-too-deeply-nested means that the journey nests branching steps too deeply for the API to represent. Use the dashboard to view or edit the journey. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
         <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
      </table>
@@ -3422,6 +3748,7 @@ public class DefaultApi {
         <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity. The error code journey-too-deeply-nested means that the journey nests branching steps too deeply for the API to represent. Use the dashboard to view or edit the journey. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
         <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
      </table>
@@ -3448,6 +3775,7 @@ public class DefaultApi {
         <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity. The error code journey-too-deeply-nested means that the journey nests branching steps too deeply for the API to represent. Use the dashboard to view or edit the journey. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
         <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
      </table>
@@ -6593,6 +6921,175 @@ public class DefaultApi {
         return localVarCall;
     }
     /**
+     * Build call for pauseOrResumeInAppMessage
+     * @param appId Your OneSignal App ID in UUID v4 format. (required)
+     * @param inAppMessageId UUID of the in-app message to pause or resume. (required)
+     * @param setInAppMessageEnabledRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pauseOrResumeInAppMessageCall(String appId, String inAppMessageId, SetInAppMessageEnabledRequest setInAppMessageEnabledRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = setInAppMessageEnabledRequest;
+
+        // create path and map variables
+        String localVarPath = "/apps/{app_id}/in_app_messages/{in_app_message_id}/set_enabled"
+            .replaceAll("\\{" + "app_id" + "\\}", localVarApiClient.escapeString(appId.toString()))
+            .replaceAll("\\{" + "in_app_message_id" + "\\}", localVarApiClient.escapeString(inAppMessageId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        // Adds client sdk version header
+        localVarHeaderParams.put("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-java, version=5.20.0");
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "rest_api_key" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pauseOrResumeInAppMessageValidateBeforeCall(String appId, String inAppMessageId, SetInAppMessageEnabledRequest setInAppMessageEnabledRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'appId' is set
+        if (appId == null) {
+            throw new ApiException("Missing the required parameter 'appId' when calling pauseOrResumeInAppMessage(Async)");
+        }
+        
+        // verify the required parameter 'inAppMessageId' is set
+        if (inAppMessageId == null) {
+            throw new ApiException("Missing the required parameter 'inAppMessageId' when calling pauseOrResumeInAppMessage(Async)");
+        }
+        
+        // verify the required parameter 'setInAppMessageEnabledRequest' is set
+        if (setInAppMessageEnabledRequest == null) {
+            throw new ApiException("Missing the required parameter 'setInAppMessageEnabledRequest' when calling pauseOrResumeInAppMessage(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = pauseOrResumeInAppMessageCall(appId, inAppMessageId, setInAppMessageEnabledRequest, _callback);
+        return localVarCall;
+
+    }
+
+    /**
+     * Pause or resume in-app message
+     * Pause or resume delivery of an in-app message without changing its content. A paused in-app message is not shown to anyone.
+     * @param appId Your OneSignal App ID in UUID v4 format. (required)
+     * @param inAppMessageId UUID of the in-app message to pause or resume. (required)
+     * @param setInAppMessageEnabledRequest  (required)
+     * @return InAppMessageStatusResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
+     </table>
+     */
+    public InAppMessageStatusResponse pauseOrResumeInAppMessage(String appId, String inAppMessageId, SetInAppMessageEnabledRequest setInAppMessageEnabledRequest) throws ApiException {
+        ApiResponse<InAppMessageStatusResponse> localVarResp = pauseOrResumeInAppMessageWithHttpInfo(appId, inAppMessageId, setInAppMessageEnabledRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Pause or resume in-app message
+     * Pause or resume delivery of an in-app message without changing its content. A paused in-app message is not shown to anyone.
+     * @param appId Your OneSignal App ID in UUID v4 format. (required)
+     * @param inAppMessageId UUID of the in-app message to pause or resume. (required)
+     * @param setInAppMessageEnabledRequest  (required)
+     * @return ApiResponse&lt;InAppMessageStatusResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<InAppMessageStatusResponse> pauseOrResumeInAppMessageWithHttpInfo(String appId, String inAppMessageId, SetInAppMessageEnabledRequest setInAppMessageEnabledRequest) throws ApiException {
+        okhttp3.Call localVarCall = pauseOrResumeInAppMessageValidateBeforeCall(appId, inAppMessageId, setInAppMessageEnabledRequest, null);
+        Type localVarReturnType = new TypeToken<InAppMessageStatusResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Pause or resume in-app message (asynchronously)
+     * Pause or resume delivery of an in-app message without changing its content. A paused in-app message is not shown to anyone.
+     * @param appId Your OneSignal App ID in UUID v4 format. (required)
+     * @param inAppMessageId UUID of the in-app message to pause or resume. (required)
+     * @param setInAppMessageEnabledRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pauseOrResumeInAppMessageAsync(String appId, String inAppMessageId, SetInAppMessageEnabledRequest setInAppMessageEnabledRequest, final ApiCallback<InAppMessageStatusResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pauseOrResumeInAppMessageValidateBeforeCall(appId, inAppMessageId, setInAppMessageEnabledRequest, _callback);
+        Type localVarReturnType = new TypeToken<InAppMessageStatusResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for rotateApiKey
      * @param appId  (required)
      * @param tokenId  (required)
@@ -7544,6 +8041,183 @@ public class DefaultApi {
         return localVarCall;
     }
     /**
+     * Build call for updateInAppMessage
+     * @param appId Your OneSignal App ID in UUID v4 format. (required)
+     * @param inAppMessageId UUID of the in-app message to update. (required)
+     * @param updateInAppMessageRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call updateInAppMessageCall(String appId, String inAppMessageId, UpdateInAppMessageRequest updateInAppMessageRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateInAppMessageRequest;
+
+        // create path and map variables
+        String localVarPath = "/apps/{app_id}/in_app_messages/{in_app_message_id}"
+            .replaceAll("\\{" + "app_id" + "\\}", localVarApiClient.escapeString(appId.toString()))
+            .replaceAll("\\{" + "in_app_message_id" + "\\}", localVarApiClient.escapeString(inAppMessageId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        // Adds client sdk version header
+        localVarHeaderParams.put("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-java, version=5.20.0");
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "rest_api_key" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateInAppMessageValidateBeforeCall(String appId, String inAppMessageId, UpdateInAppMessageRequest updateInAppMessageRequest, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'appId' is set
+        if (appId == null) {
+            throw new ApiException("Missing the required parameter 'appId' when calling updateInAppMessage(Async)");
+        }
+        
+        // verify the required parameter 'inAppMessageId' is set
+        if (inAppMessageId == null) {
+            throw new ApiException("Missing the required parameter 'inAppMessageId' when calling updateInAppMessage(Async)");
+        }
+        
+        // verify the required parameter 'updateInAppMessageRequest' is set
+        if (updateInAppMessageRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateInAppMessageRequest' when calling updateInAppMessage(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = updateInAppMessageCall(appId, inAppMessageId, updateInAppMessageRequest, _callback);
+        return localVarCall;
+
+    }
+
+    /**
+     * Update in-app message
+     * Replace a custom HTML in-app message&#39;s definition. An update replaces the whole in-app message and is not a patch: &#x60;html&#x60;, &#x60;start_time&#x60;, &#x60;end_time&#x60;, and &#x60;triggers&#x60; are required on every request. Read the in-app message with View in-app message first and send the stored values back for anything you are not changing.
+     * @param appId Your OneSignal App ID in UUID v4 format. (required)
+     * @param inAppMessageId UUID of the in-app message to update. (required)
+     * @param updateInAppMessageRequest  (required)
+     * @return InAppMessageIdResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
+     </table>
+     */
+    public InAppMessageIdResponse updateInAppMessage(String appId, String inAppMessageId, UpdateInAppMessageRequest updateInAppMessageRequest) throws ApiException {
+        ApiResponse<InAppMessageIdResponse> localVarResp = updateInAppMessageWithHttpInfo(appId, inAppMessageId, updateInAppMessageRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Update in-app message
+     * Replace a custom HTML in-app message&#39;s definition. An update replaces the whole in-app message and is not a patch: &#x60;html&#x60;, &#x60;start_time&#x60;, &#x60;end_time&#x60;, and &#x60;triggers&#x60; are required on every request. Read the in-app message with View in-app message first and send the stored values back for anything you are not changing.
+     * @param appId Your OneSignal App ID in UUID v4 format. (required)
+     * @param inAppMessageId UUID of the in-app message to update. (required)
+     * @param updateInAppMessageRequest  (required)
+     * @return ApiResponse&lt;InAppMessageIdResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<InAppMessageIdResponse> updateInAppMessageWithHttpInfo(String appId, String inAppMessageId, UpdateInAppMessageRequest updateInAppMessageRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateInAppMessageValidateBeforeCall(appId, inAppMessageId, updateInAppMessageRequest, null);
+        Type localVarReturnType = new TypeToken<InAppMessageIdResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Update in-app message (asynchronously)
+     * Replace a custom HTML in-app message&#39;s definition. An update replaces the whole in-app message and is not a patch: &#x60;html&#x60;, &#x60;start_time&#x60;, &#x60;end_time&#x60;, and &#x60;triggers&#x60; are required on every request. Read the in-app message with View in-app message first and send the stored values back for anything you are not changing.
+     * @param appId Your OneSignal App ID in UUID v4 format. (required)
+     * @param inAppMessageId UUID of the in-app message to update. (required)
+     * @param updateInAppMessageRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call updateInAppMessageAsync(String appId, String inAppMessageId, UpdateInAppMessageRequest updateInAppMessageRequest, final ApiCallback<InAppMessageIdResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateInAppMessageValidateBeforeCall(appId, inAppMessageId, updateInAppMessageRequest, _callback);
+        Type localVarReturnType = new TypeToken<InAppMessageIdResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for updateJourney
      * @param appId Your OneSignal App ID in UUID v4 format. (required)
      * @param journeyId UUID of the journey to update. (required)
@@ -7559,7 +8233,7 @@ public class DefaultApi {
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
-        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity. Error codes include journey-too-deeply-nested, which means that the journey nests branching steps too deeply for the API to represent. Use the dashboard to view or edit the journey. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
         <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
      </table>
@@ -7654,7 +8328,7 @@ public class DefaultApi {
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
-        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity. Error codes include journey-too-deeply-nested, which means that the journey nests branching steps too deeply for the API to represent. Use the dashboard to view or edit the journey. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
         <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
      </table>
@@ -7680,7 +8354,7 @@ public class DefaultApi {
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
-        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity. Error codes include journey-too-deeply-nested, which means that the journey nests branching steps too deeply for the API to represent. Use the dashboard to view or edit the journey. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
         <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
      </table>
@@ -7708,7 +8382,7 @@ public class DefaultApi {
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
-        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity. Error codes include journey-too-deeply-nested, which means that the journey nests branching steps too deeply for the API to represent. Use the dashboard to view or edit the journey. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
         <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
      </table>
@@ -7737,7 +8411,7 @@ public class DefaultApi {
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
-        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity. Error codes include journey-too-deeply-nested, which means that the journey nests branching steps too deeply for the API to represent. Use the dashboard to view or edit the journey. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
         <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
      </table>
@@ -7839,7 +8513,7 @@ public class DefaultApi {
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
-        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity. Error codes include journey-too-deeply-nested, which means that the journey nests branching steps too deeply for the API to represent. Use the dashboard to view or edit the journey. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
         <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
      </table>
@@ -7866,7 +8540,7 @@ public class DefaultApi {
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
-        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity. Error codes include journey-too-deeply-nested, which means that the journey nests branching steps too deeply for the API to represent. Use the dashboard to view or edit the journey. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
         <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
      </table>
@@ -7895,7 +8569,7 @@ public class DefaultApi {
         <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
-        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity. Error codes include journey-too-deeply-nested, which means that the journey nests branching steps too deeply for the API to represent. Use the dashboard to view or edit the journey. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
         <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
      </table>
@@ -9047,6 +9721,528 @@ public class DefaultApi {
         return localVarCall;
     }
     /**
+     * Build call for viewInAppMessage
+     * @param appId Your OneSignal App ID in UUID v4 format. (required)
+     * @param inAppMessageId UUID of the in-app message to retrieve. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call viewInAppMessageCall(String appId, String inAppMessageId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/apps/{app_id}/in_app_messages/{in_app_message_id}"
+            .replaceAll("\\{" + "app_id" + "\\}", localVarApiClient.escapeString(appId.toString()))
+            .replaceAll("\\{" + "in_app_message_id" + "\\}", localVarApiClient.escapeString(inAppMessageId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        // Adds client sdk version header
+        localVarHeaderParams.put("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-java, version=5.20.0");
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "rest_api_key" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call viewInAppMessageValidateBeforeCall(String appId, String inAppMessageId, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'appId' is set
+        if (appId == null) {
+            throw new ApiException("Missing the required parameter 'appId' when calling viewInAppMessage(Async)");
+        }
+        
+        // verify the required parameter 'inAppMessageId' is set
+        if (inAppMessageId == null) {
+            throw new ApiException("Missing the required parameter 'inAppMessageId' when calling viewInAppMessage(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = viewInAppMessageCall(appId, inAppMessageId, _callback);
+        return localVarCall;
+
+    }
+
+    /**
+     * View in-app message
+     * Retrieve a single in-app message by its UUID, including its HTML, schedule, audience, triggers, and redisplay settings.
+     * @param appId Your OneSignal App ID in UUID v4 format. (required)
+     * @param inAppMessageId UUID of the in-app message to retrieve. (required)
+     * @return InAppMessageDetailResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
+     </table>
+     */
+    public InAppMessageDetailResponse viewInAppMessage(String appId, String inAppMessageId) throws ApiException {
+        ApiResponse<InAppMessageDetailResponse> localVarResp = viewInAppMessageWithHttpInfo(appId, inAppMessageId);
+        return localVarResp.getData();
+    }
+
+    /**
+     * View in-app message
+     * Retrieve a single in-app message by its UUID, including its HTML, schedule, audience, triggers, and redisplay settings.
+     * @param appId Your OneSignal App ID in UUID v4 format. (required)
+     * @param inAppMessageId UUID of the in-app message to retrieve. (required)
+     * @return ApiResponse&lt;InAppMessageDetailResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<InAppMessageDetailResponse> viewInAppMessageWithHttpInfo(String appId, String inAppMessageId) throws ApiException {
+        okhttp3.Call localVarCall = viewInAppMessageValidateBeforeCall(appId, inAppMessageId, null);
+        Type localVarReturnType = new TypeToken<InAppMessageDetailResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * View in-app message (asynchronously)
+     * Retrieve a single in-app message by its UUID, including its HTML, schedule, audience, triggers, and redisplay settings.
+     * @param appId Your OneSignal App ID in UUID v4 format. (required)
+     * @param inAppMessageId UUID of the in-app message to retrieve. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call viewInAppMessageAsync(String appId, String inAppMessageId, final ApiCallback<InAppMessageDetailResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = viewInAppMessageValidateBeforeCall(appId, inAppMessageId, _callback);
+        Type localVarReturnType = new TypeToken<InAppMessageDetailResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for viewInAppMessageStats
+     * @param appId Your OneSignal App ID in UUID v4 format. (required)
+     * @param inAppMessageId UUID of the in-app message to retrieve stats for. (required)
+     * @param groupBy Dimensions each row is grouped by: &#x60;page_name&#x60;, &#x60;element_name&#x60;, or both, comma-separated. Omit for a single row of totals for the whole in-app message. (optional)
+     * @param clickType Which clicks the &#x60;clicks&#x60; field counts. &#x60;all&#x60; counts every click. &#x60;first&#x60; counts only the first click a user makes on the in-app message. Later clicks on any element are not counted. (optional, default to all)
+     * @param pageNames Only include these pages, comma-separated. Requires &#x60;page_name&#x60; in &#x60;group_by&#x60;. (optional)
+     * @param elementNames Only include these clickable elements, comma-separated. For custom HTML in-app messages, element names are the &#x60;data-onesignal-unique-label&#x60; values. Requires &#x60;element_name&#x60; in &#x60;group_by&#x60;. (optional)
+     * @param showDeletedPages Include pages that have been removed from the in-app message. No effect without &#x60;group_by&#x60;. (optional, default to false)
+     * @param showDeletedElements Include clickable elements that have been removed from the in-app message. No effect without &#x60;group_by&#x60;. (optional, default to false)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call viewInAppMessageStatsCall(String appId, String inAppMessageId, List<String> groupBy, String clickType, List<String> pageNames, List<String> elementNames, Boolean showDeletedPages, Boolean showDeletedElements, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/apps/{app_id}/in_app_messages/{in_app_message_id}/stats"
+            .replaceAll("\\{" + "app_id" + "\\}", localVarApiClient.escapeString(appId.toString()))
+            .replaceAll("\\{" + "in_app_message_id" + "\\}", localVarApiClient.escapeString(inAppMessageId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        // Adds client sdk version header
+        localVarHeaderParams.put("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-java, version=5.20.0");
+
+        if (groupBy != null) {
+            localVarCollectionQueryParams.addAll(localVarApiClient.parameterToPairs("csv", "group_by", groupBy));
+        }
+
+        if (clickType != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("click_type", clickType));
+        }
+
+        if (pageNames != null) {
+            localVarCollectionQueryParams.addAll(localVarApiClient.parameterToPairs("csv", "page_names", pageNames));
+        }
+
+        if (elementNames != null) {
+            localVarCollectionQueryParams.addAll(localVarApiClient.parameterToPairs("csv", "element_names", elementNames));
+        }
+
+        if (showDeletedPages != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("show_deleted_pages", showDeletedPages));
+        }
+
+        if (showDeletedElements != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("show_deleted_elements", showDeletedElements));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "rest_api_key" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call viewInAppMessageStatsValidateBeforeCall(String appId, String inAppMessageId, List<String> groupBy, String clickType, List<String> pageNames, List<String> elementNames, Boolean showDeletedPages, Boolean showDeletedElements, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'appId' is set
+        if (appId == null) {
+            throw new ApiException("Missing the required parameter 'appId' when calling viewInAppMessageStats(Async)");
+        }
+        
+        // verify the required parameter 'inAppMessageId' is set
+        if (inAppMessageId == null) {
+            throw new ApiException("Missing the required parameter 'inAppMessageId' when calling viewInAppMessageStats(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = viewInAppMessageStatsCall(appId, inAppMessageId, groupBy, clickType, pageNames, elementNames, showDeletedPages, showDeletedElements, _callback);
+        return localVarCall;
+
+    }
+
+    /**
+     * View in-app message stats
+     * Retrieve all-time impression and click totals for an in-app message. Without &#x60;group_by&#x60; the response is one row for the whole in-app message. With &#x60;group_by&#x60; it is one row per page, per clickable element, or per combination of the two.
+     * @param appId Your OneSignal App ID in UUID v4 format. (required)
+     * @param inAppMessageId UUID of the in-app message to retrieve stats for. (required)
+     * @param groupBy Dimensions each row is grouped by: &#x60;page_name&#x60;, &#x60;element_name&#x60;, or both, comma-separated. Omit for a single row of totals for the whole in-app message. (optional)
+     * @param clickType Which clicks the &#x60;clicks&#x60; field counts. &#x60;all&#x60; counts every click. &#x60;first&#x60; counts only the first click a user makes on the in-app message. Later clicks on any element are not counted. (optional, default to all)
+     * @param pageNames Only include these pages, comma-separated. Requires &#x60;page_name&#x60; in &#x60;group_by&#x60;. (optional)
+     * @param elementNames Only include these clickable elements, comma-separated. For custom HTML in-app messages, element names are the &#x60;data-onesignal-unique-label&#x60; values. Requires &#x60;element_name&#x60; in &#x60;group_by&#x60;. (optional)
+     * @param showDeletedPages Include pages that have been removed from the in-app message. No effect without &#x60;group_by&#x60;. (optional, default to false)
+     * @param showDeletedElements Include clickable elements that have been removed from the in-app message. No effect without &#x60;group_by&#x60;. (optional, default to false)
+     * @return InAppMessageStatsResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
+     </table>
+     */
+    public InAppMessageStatsResponse viewInAppMessageStats(String appId, String inAppMessageId, List<String> groupBy, String clickType, List<String> pageNames, List<String> elementNames, Boolean showDeletedPages, Boolean showDeletedElements) throws ApiException {
+        ApiResponse<InAppMessageStatsResponse> localVarResp = viewInAppMessageStatsWithHttpInfo(appId, inAppMessageId, groupBy, clickType, pageNames, elementNames, showDeletedPages, showDeletedElements);
+        return localVarResp.getData();
+    }
+
+    /**
+     * View in-app message stats
+     * Retrieve all-time impression and click totals for an in-app message. Without &#x60;group_by&#x60; the response is one row for the whole in-app message. With &#x60;group_by&#x60; it is one row per page, per clickable element, or per combination of the two.
+     * @param appId Your OneSignal App ID in UUID v4 format. (required)
+     * @param inAppMessageId UUID of the in-app message to retrieve stats for. (required)
+     * @param groupBy Dimensions each row is grouped by: &#x60;page_name&#x60;, &#x60;element_name&#x60;, or both, comma-separated. Omit for a single row of totals for the whole in-app message. (optional)
+     * @param clickType Which clicks the &#x60;clicks&#x60; field counts. &#x60;all&#x60; counts every click. &#x60;first&#x60; counts only the first click a user makes on the in-app message. Later clicks on any element are not counted. (optional, default to all)
+     * @param pageNames Only include these pages, comma-separated. Requires &#x60;page_name&#x60; in &#x60;group_by&#x60;. (optional)
+     * @param elementNames Only include these clickable elements, comma-separated. For custom HTML in-app messages, element names are the &#x60;data-onesignal-unique-label&#x60; values. Requires &#x60;element_name&#x60; in &#x60;group_by&#x60;. (optional)
+     * @param showDeletedPages Include pages that have been removed from the in-app message. No effect without &#x60;group_by&#x60;. (optional, default to false)
+     * @param showDeletedElements Include clickable elements that have been removed from the in-app message. No effect without &#x60;group_by&#x60;. (optional, default to false)
+     * @return ApiResponse&lt;InAppMessageStatsResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<InAppMessageStatsResponse> viewInAppMessageStatsWithHttpInfo(String appId, String inAppMessageId, List<String> groupBy, String clickType, List<String> pageNames, List<String> elementNames, Boolean showDeletedPages, Boolean showDeletedElements) throws ApiException {
+        okhttp3.Call localVarCall = viewInAppMessageStatsValidateBeforeCall(appId, inAppMessageId, groupBy, clickType, pageNames, elementNames, showDeletedPages, showDeletedElements, null);
+        Type localVarReturnType = new TypeToken<InAppMessageStatsResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * View in-app message stats (asynchronously)
+     * Retrieve all-time impression and click totals for an in-app message. Without &#x60;group_by&#x60; the response is one row for the whole in-app message. With &#x60;group_by&#x60; it is one row per page, per clickable element, or per combination of the two.
+     * @param appId Your OneSignal App ID in UUID v4 format. (required)
+     * @param inAppMessageId UUID of the in-app message to retrieve stats for. (required)
+     * @param groupBy Dimensions each row is grouped by: &#x60;page_name&#x60;, &#x60;element_name&#x60;, or both, comma-separated. Omit for a single row of totals for the whole in-app message. (optional)
+     * @param clickType Which clicks the &#x60;clicks&#x60; field counts. &#x60;all&#x60; counts every click. &#x60;first&#x60; counts only the first click a user makes on the in-app message. Later clicks on any element are not counted. (optional, default to all)
+     * @param pageNames Only include these pages, comma-separated. Requires &#x60;page_name&#x60; in &#x60;group_by&#x60;. (optional)
+     * @param elementNames Only include these clickable elements, comma-separated. For custom HTML in-app messages, element names are the &#x60;data-onesignal-unique-label&#x60; values. Requires &#x60;element_name&#x60; in &#x60;group_by&#x60;. (optional)
+     * @param showDeletedPages Include pages that have been removed from the in-app message. No effect without &#x60;group_by&#x60;. (optional, default to false)
+     * @param showDeletedElements Include clickable elements that have been removed from the in-app message. No effect without &#x60;group_by&#x60;. (optional, default to false)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call viewInAppMessageStatsAsync(String appId, String inAppMessageId, List<String> groupBy, String clickType, List<String> pageNames, List<String> elementNames, Boolean showDeletedPages, Boolean showDeletedElements, final ApiCallback<InAppMessageStatsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = viewInAppMessageStatsValidateBeforeCall(appId, inAppMessageId, groupBy, clickType, pageNames, elementNames, showDeletedPages, showDeletedElements, _callback);
+        Type localVarReturnType = new TypeToken<InAppMessageStatsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for viewInAppMessages
+     * @param appId Your OneSignal App ID in UUID v4 format. (required)
+     * @param limit In-app messages per page, up to &#x60;20&#x60;. A larger value returns &#x60;20&#x60;. A value below &#x60;1&#x60; also returns &#x60;20&#x60;. (optional, default to 20)
+     * @param offset Number of in-app messages to skip. (optional, default to 0)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call viewInAppMessagesCall(String appId, Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/apps/{app_id}/in_app_messages"
+            .replaceAll("\\{" + "app_id" + "\\}", localVarApiClient.escapeString(appId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        // Adds client sdk version header
+        localVarHeaderParams.put("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-java, version=5.20.0");
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (offset != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("offset", offset));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "rest_api_key" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call viewInAppMessagesValidateBeforeCall(String appId, Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+        
+        // verify the required parameter 'appId' is set
+        if (appId == null) {
+            throw new ApiException("Missing the required parameter 'appId' when calling viewInAppMessages(Async)");
+        }
+        
+
+        okhttp3.Call localVarCall = viewInAppMessagesCall(appId, limit, offset, _callback);
+        return localVarCall;
+
+    }
+
+    /**
+     * View in-app messages
+     * Retrieve a paginated list of the in-app messages in an app, newest first. Each in-app message is returned in a summary representation; use View in-app message for the HTML, targeting, and triggers.
+     * @param appId Your OneSignal App ID in UUID v4 format. (required)
+     * @param limit In-app messages per page, up to &#x60;20&#x60;. A larger value returns &#x60;20&#x60;. A value below &#x60;1&#x60; also returns &#x60;20&#x60;. (optional, default to 20)
+     * @param offset Number of in-app messages to skip. (optional, default to 0)
+     * @return InAppMessageListResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
+     </table>
+     */
+    public InAppMessageListResponse viewInAppMessages(String appId, Integer limit, Integer offset) throws ApiException {
+        ApiResponse<InAppMessageListResponse> localVarResp = viewInAppMessagesWithHttpInfo(appId, limit, offset);
+        return localVarResp.getData();
+    }
+
+    /**
+     * View in-app messages
+     * Retrieve a paginated list of the in-app messages in an app, newest first. Each in-app message is returned in a summary representation; use View in-app message for the HTML, targeting, and triggers.
+     * @param appId Your OneSignal App ID in UUID v4 format. (required)
+     * @param limit In-app messages per page, up to &#x60;20&#x60;. A larger value returns &#x60;20&#x60;. A value below &#x60;1&#x60; also returns &#x60;20&#x60;. (optional, default to 20)
+     * @param offset Number of in-app messages to skip. (optional, default to 0)
+     * @return ApiResponse&lt;InAppMessageListResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<InAppMessageListResponse> viewInAppMessagesWithHttpInfo(String appId, Integer limit, Integer offset) throws ApiException {
+        okhttp3.Call localVarCall = viewInAppMessagesValidateBeforeCall(appId, limit, offset, null);
+        Type localVarReturnType = new TypeToken<InAppMessageListResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * View in-app messages (asynchronously)
+     * Retrieve a paginated list of the in-app messages in an app, newest first. Each in-app message is returned in a summary representation; use View in-app message for the HTML, targeting, and triggers.
+     * @param appId Your OneSignal App ID in UUID v4 format. (required)
+     * @param limit In-app messages per page, up to &#x60;20&#x60;. A larger value returns &#x60;20&#x60;. A value below &#x60;1&#x60; also returns &#x60;20&#x60;. (optional, default to 20)
+     * @param offset Number of in-app messages to skip. (optional, default to 0)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call viewInAppMessagesAsync(String appId, Integer limit, Integer offset, final ApiCallback<InAppMessageListResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = viewInAppMessagesValidateBeforeCall(appId, limit, offset, _callback);
+        Type localVarReturnType = new TypeToken<InAppMessageListResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for viewJourney
      * @param appId Your OneSignal App ID in UUID v4 format. (required)
      * @param journeyId UUID of the journey to retrieve. (required)
@@ -9058,6 +10254,7 @@ public class DefaultApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity. The error code journey-too-deeply-nested means that the journey nests branching steps too deeply for the API to represent. Use the dashboard to view or edit the journey. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
         <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
      </table>
@@ -9143,6 +10340,7 @@ public class DefaultApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity. The error code journey-too-deeply-nested means that the journey nests branching steps too deeply for the API to represent. Use the dashboard to view or edit the journey. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
         <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
      </table>
@@ -9164,6 +10362,7 @@ public class DefaultApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity. The error code journey-too-deeply-nested means that the journey nests branching steps too deeply for the API to represent. Use the dashboard to view or edit the journey. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
         <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
      </table>
@@ -9187,6 +10386,7 @@ public class DefaultApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Unprocessable Entity. The error code journey-too-deeply-nested means that the journey nests branching steps too deeply for the API to represent. Use the dashboard to view or edit the journey. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Rate Limit Exceeded </td><td>  -  </td></tr>
         <tr><td> 0 </td><td> Unexpected error </td><td>  -  </td></tr>
      </table>
