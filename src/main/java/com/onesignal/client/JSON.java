@@ -19,13 +19,26 @@ import com.google.gson.TypeAdapter;
 import com.google.gson.internal.bind.util.ISO8601Utils;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
+import com.google.gson.JsonIOException;
+import com.google.gson.JsonNull;
+import com.google.gson.JsonObject;
+import com.google.gson.annotations.SerializedName;
+import com.google.gson.internal.Streams;
 import io.gsonfire.GsonFireBuilder;
 import io.gsonfire.TypeSelector;
 
 import okio.ByteString;
 
 import java.io.IOException;
+import java.io.StringWriter;
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
+import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
 import java.io.StringReader;
 import java.lang.reflect.Type;
 import java.text.DateFormat;
@@ -38,6 +51,7 @@ import java.util.Date;
 import java.util.Locale;
 import java.util.Map;
 import java.util.HashMap;
+import java.util.List;
 
 /*
  * A JSON utility class
@@ -106,6 +120,8 @@ public class JSON {
             .registerTypeAdapterFactory(new com.onesignal.client.model.CopyTemplateRequest.CustomTypeAdapterFactory())
             .registerTypeAdapterFactory(new com.onesignal.client.model.CreateApiKeyRequest.CustomTypeAdapterFactory())
             .registerTypeAdapterFactory(new com.onesignal.client.model.CreateApiKeyResponse.CustomTypeAdapterFactory())
+            .registerTypeAdapterFactory(new com.onesignal.client.model.CreateInAppMessageInput.CustomTypeAdapterFactory())
+            .registerTypeAdapterFactory(new com.onesignal.client.model.CreateInAppMessageRequest.CustomTypeAdapterFactory())
             .registerTypeAdapterFactory(new com.onesignal.client.model.CreateJourneyRequest.CustomTypeAdapterFactory())
             .registerTypeAdapterFactory(new com.onesignal.client.model.CreateNotificationSuccessResponse.CustomTypeAdapterFactory())
             .registerTypeAdapterFactory(new com.onesignal.client.model.CreateSegmentConflictResponse.CustomTypeAdapterFactory())
@@ -142,6 +158,21 @@ public class JSON {
             .registerTypeAdapterFactory(new com.onesignal.client.model.GetNotificationHistoryRequestBody.CustomTypeAdapterFactory())
             .registerTypeAdapterFactory(new com.onesignal.client.model.GetSegmentSuccessResponse.CustomTypeAdapterFactory())
             .registerTypeAdapterFactory(new com.onesignal.client.model.GetSegmentsSuccessResponse.CustomTypeAdapterFactory())
+            .registerTypeAdapterFactory(new com.onesignal.client.model.InAppMessageDeleteResponse.CustomTypeAdapterFactory())
+            .registerTypeAdapterFactory(new com.onesignal.client.model.InAppMessageDetail.CustomTypeAdapterFactory())
+            .registerTypeAdapterFactory(new com.onesignal.client.model.InAppMessageDetailResponse.CustomTypeAdapterFactory())
+            .registerTypeAdapterFactory(new com.onesignal.client.model.InAppMessageIdPayload.CustomTypeAdapterFactory())
+            .registerTypeAdapterFactory(new com.onesignal.client.model.InAppMessageIdResponse.CustomTypeAdapterFactory())
+            .registerTypeAdapterFactory(new com.onesignal.client.model.InAppMessageListItem.CustomTypeAdapterFactory())
+            .registerTypeAdapterFactory(new com.onesignal.client.model.InAppMessageListPayload.CustomTypeAdapterFactory())
+            .registerTypeAdapterFactory(new com.onesignal.client.model.InAppMessageListResponse.CustomTypeAdapterFactory())
+            .registerTypeAdapterFactory(new com.onesignal.client.model.InAppMessageStatsPayload.CustomTypeAdapterFactory())
+            .registerTypeAdapterFactory(new com.onesignal.client.model.InAppMessageStatsResponse.CustomTypeAdapterFactory())
+            .registerTypeAdapterFactory(new com.onesignal.client.model.InAppMessageStatsRow.CustomTypeAdapterFactory())
+            .registerTypeAdapterFactory(new com.onesignal.client.model.InAppMessageStatusPayload.CustomTypeAdapterFactory())
+            .registerTypeAdapterFactory(new com.onesignal.client.model.InAppMessageStatusResponse.CustomTypeAdapterFactory())
+            .registerTypeAdapterFactory(new com.onesignal.client.model.InAppMessageTriggerCondition.CustomTypeAdapterFactory())
+            .registerTypeAdapterFactory(new com.onesignal.client.model.InAppMessageTriggerSet.CustomTypeAdapterFactory())
             .registerTypeAdapterFactory(new com.onesignal.client.model.Journey.CustomTypeAdapterFactory())
             .registerTypeAdapterFactory(new com.onesignal.client.model.JourneyAudience.CustomTypeAdapterFactory())
             .registerTypeAdapterFactory(new com.onesignal.client.model.JourneyBranch.CustomTypeAdapterFactory())
@@ -191,6 +222,7 @@ public class JSON {
             .registerTypeAdapterFactory(new com.onesignal.client.model.SegmentData.CustomTypeAdapterFactory())
             .registerTypeAdapterFactory(new com.onesignal.client.model.SegmentDetails.CustomTypeAdapterFactory())
             .registerTypeAdapterFactory(new com.onesignal.client.model.SegmentNotificationTarget.CustomTypeAdapterFactory())
+            .registerTypeAdapterFactory(new com.onesignal.client.model.SetInAppMessageEnabledRequest.CustomTypeAdapterFactory())
             .registerTypeAdapterFactory(new com.onesignal.client.model.StartLiveActivityRequest.CustomTypeAdapterFactory())
             .registerTypeAdapterFactory(new com.onesignal.client.model.StartLiveActivitySuccessResponse.CustomTypeAdapterFactory())
             .registerTypeAdapterFactory(new com.onesignal.client.model.Subscription.CustomTypeAdapterFactory())
@@ -200,6 +232,8 @@ public class JSON {
             .registerTypeAdapterFactory(new com.onesignal.client.model.TemplatesListResponse.CustomTypeAdapterFactory())
             .registerTypeAdapterFactory(new com.onesignal.client.model.TransferSubscriptionRequestBody.CustomTypeAdapterFactory())
             .registerTypeAdapterFactory(new com.onesignal.client.model.UpdateApiKeyRequest.CustomTypeAdapterFactory())
+            .registerTypeAdapterFactory(new com.onesignal.client.model.UpdateInAppMessageInput.CustomTypeAdapterFactory())
+            .registerTypeAdapterFactory(new com.onesignal.client.model.UpdateInAppMessageRequest.CustomTypeAdapterFactory())
             .registerTypeAdapterFactory(new com.onesignal.client.model.UpdateJourneyNodeRequest.CustomTypeAdapterFactory())
             .registerTypeAdapterFactory(new com.onesignal.client.model.UpdateJourneyRequest.CustomTypeAdapterFactory())
             .registerTypeAdapterFactory(new com.onesignal.client.model.UpdateLiveActivityRequest.CustomTypeAdapterFactory())
@@ -243,7 +277,80 @@ public class JSON {
      * @return String representation of the JSON
      */
     public static String serialize(Object obj) {
-        return gson.toJson(obj);
+        JsonElement tree = gson.toJsonTree(obj);
+        if (!addRequiredNulls(obj, tree)) {
+            return gson.toJson(obj);
+        }
+        StringWriter out = new StringWriter();
+        try {
+            JsonWriter writer = gson.newJsonWriter(out);
+            writer.setSerializeNulls(true);
+            Streams.write(tree, writer);
+            writer.flush();
+        } catch (IOException e) {
+            throw new JsonIOException(e);
+        }
+        return out.toString();
+    }
+
+    /**
+     * Marks a required model field that can be null. {@link #serialize(Object)} sends the
+     * field as null, and leaves out every other null field.
+     */
+    @Retention(RetentionPolicy.RUNTIME)
+    @Target(ElementType.FIELD)
+    public @interface RequiredNullable {}
+
+    private static boolean addRequiredNulls(Object value, JsonElement tree) {
+        if (value == null || tree == null || tree.isJsonNull()) {
+            return false;
+        }
+        boolean added = false;
+        if (value instanceof List && tree.isJsonArray()) {
+            List<?> list = (List<?>) value;
+            JsonArray array = tree.getAsJsonArray();
+            for (int i = 0; i < list.size() && i < array.size(); i++) {
+                added |= addRequiredNulls(list.get(i), array.get(i));
+            }
+            return added;
+        }
+        if (!tree.isJsonObject()) {
+            return false;
+        }
+        JsonObject object = tree.getAsJsonObject();
+        if (value instanceof Map) {
+            for (Map.Entry<?, ?> entry : ((Map<?, ?>) value).entrySet()) {
+                added |= addRequiredNulls(entry.getValue(), object.get(String.valueOf(entry.getKey())));
+            }
+            return added;
+        }
+        if (!value.getClass().getName().startsWith("com.onesignal.client.model.")) {
+            return false;
+        }
+        for (Class<?> type = value.getClass(); type != null && type != Object.class; type = type.getSuperclass()) {
+            for (Field field : type.getDeclaredFields()) {
+                SerializedName name = field.getAnnotation(SerializedName.class);
+                if (name == null || Modifier.isStatic(field.getModifiers())) {
+                    continue;
+                }
+                Object fieldValue;
+                try {
+                    field.setAccessible(true);
+                    fieldValue = field.get(value);
+                } catch (IllegalAccessException | RuntimeException e) {
+                    continue;
+                }
+                if (fieldValue == null) {
+                    if (field.isAnnotationPresent(RequiredNullable.class)) {
+                        object.add(name.value(), JsonNull.INSTANCE);
+                        added = true;
+                    }
+                } else {
+                    added |= addRequiredNulls(fieldValue, object.get(name.value()));
+                }
+            }
+        }
+        return added;
     }
 
     /**

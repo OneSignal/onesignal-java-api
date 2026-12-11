@@ -120,11 +120,11 @@ public class CreateNotificationSuccessResponse {
   }
 
    /**
-   * Polymorphic field: may be an array of human-readable strings and/or an object (for example with &#x60;invalid_aliases&#x60;, &#x60;invalid_external_user_ids&#x60;, or &#x60;invalid_player_ids&#x60;) depending on the API response; HTTP may still be 200 with partial success. Typed SDKs model this loosely so both shapes deserialize.
+   * Polymorphic field: may be an array of human-readable strings and/or an object (for example with &#x60;invalid_aliases&#x60;, &#x60;invalid_external_user_ids&#x60;, or &#x60;invalid_player_ids&#x60;) depending on the API response; HTTP may still be 200 with partial success. Typed SDKs model this loosely so both shapes deserialize. The array can hold more than one reason. If SMS sending is disabled for the app, the array holds one reason per cause: &#x60;Sending disabled: volume limit exceeded&#x60;, &#x60;Sending disabled: spend limit exceeded&#x60;, or &#x60;Sending disabled: SMS account misconfigured&#x60;.
    * @return errors
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "Polymorphic field: may be an array of human-readable strings and/or an object (for example with `invalid_aliases`, `invalid_external_user_ids`, or `invalid_player_ids`) depending on the API response; HTTP may still be 200 with partial success. Typed SDKs model this loosely so both shapes deserialize.")
+  @ApiModelProperty(value = "Polymorphic field: may be an array of human-readable strings and/or an object (for example with `invalid_aliases`, `invalid_external_user_ids`, or `invalid_player_ids`) depending on the API response; HTTP may still be 200 with partial success. Typed SDKs model this loosely so both shapes deserialize. The array can hold more than one reason. If SMS sending is disabled for the app, the array holds one reason per cause: `Sending disabled: volume limit exceeded`, `Sending disabled: spend limit exceeded`, or `Sending disabled: SMS account misconfigured`.")
 
   public Object getErrors() {
     return errors;
