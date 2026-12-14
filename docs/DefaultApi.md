@@ -11,6 +11,7 @@ All URIs are relative to *https://api.onesignal.com*
 | [**createApiKey**](DefaultApi.md#createApiKey) | **POST** /apps/{app_id}/auth/tokens | Create API key |
 | [**createApp**](DefaultApi.md#createApp) | **POST** /apps | Create an app |
 | [**createCustomEvents**](DefaultApi.md#createCustomEvents) | **POST** /apps/{app_id}/custom_events | Create custom events |
+| [**createInAppMessage**](DefaultApi.md#createInAppMessage) | **POST** /apps/{app_id}/in_app_messages | Create in-app message |
 | [**createJourney**](DefaultApi.md#createJourney) | **POST** /apps/{app_id}/journeys | Create journey |
 | [**createNotification**](DefaultApi.md#createNotification) | **POST** /notifications | Create notification |
 | [**createSegment**](DefaultApi.md#createSegment) | **POST** /apps/{app_id}/segments | Create Segment |
@@ -19,6 +20,7 @@ All URIs are relative to *https://api.onesignal.com*
 | [**createUser**](DefaultApi.md#createUser) | **POST** /apps/{app_id}/users |  |
 | [**deleteAlias**](DefaultApi.md#deleteAlias) | **DELETE** /apps/{app_id}/users/by/{alias_label}/{alias_id}/identity/{alias_label_to_delete} |  |
 | [**deleteApiKey**](DefaultApi.md#deleteApiKey) | **DELETE** /apps/{app_id}/auth/tokens/{token_id} | Delete API key |
+| [**deleteInAppMessage**](DefaultApi.md#deleteInAppMessage) | **DELETE** /apps/{app_id}/in_app_messages/{in_app_message_id} | Delete in-app message |
 | [**deleteJourney**](DefaultApi.md#deleteJourney) | **DELETE** /apps/{app_id}/journeys/{journey_id} | Delete journey |
 | [**deleteSegment**](DefaultApi.md#deleteSegment) | **DELETE** /apps/{app_id}/segments/{segment_id} | Delete Segment |
 | [**deleteSubscription**](DefaultApi.md#deleteSubscription) | **DELETE** /apps/{app_id}/subscriptions/{subscription_id} |  |
@@ -44,12 +46,14 @@ All URIs are relative to *https://api.onesignal.com*
 | [**getSegments**](DefaultApi.md#getSegments) | **GET** /apps/{app_id}/segments | Get Segments |
 | [**getUser**](DefaultApi.md#getUser) | **GET** /apps/{app_id}/users/by/{alias_label}/{alias_id} |  |
 | [**listAuditLogs**](DefaultApi.md#listAuditLogs) | **GET** /organizations/{organization_id}/audit_logs | List audit logs |
+| [**pauseOrResumeInAppMessage**](DefaultApi.md#pauseOrResumeInAppMessage) | **PUT** /apps/{app_id}/in_app_messages/{in_app_message_id}/set_enabled | Pause or resume in-app message |
 | [**rotateApiKey**](DefaultApi.md#rotateApiKey) | **POST** /apps/{app_id}/auth/tokens/{token_id}/rotate | Rotate API key |
 | [**startLiveActivity**](DefaultApi.md#startLiveActivity) | **POST** /apps/{app_id}/activities/activity/{activity_type} | Start Live Activity |
 | [**transferSubscription**](DefaultApi.md#transferSubscription) | **PATCH** /apps/{app_id}/subscriptions/{subscription_id}/owner |  |
 | [**unsubscribeEmailWithToken**](DefaultApi.md#unsubscribeEmailWithToken) | **POST** /apps/{app_id}/notifications/{notification_id}/unsubscribe | Unsubscribe with token |
 | [**updateApiKey**](DefaultApi.md#updateApiKey) | **PATCH** /apps/{app_id}/auth/tokens/{token_id} | Update API key |
 | [**updateApp**](DefaultApi.md#updateApp) | **PUT** /apps/{app_id} | Update an app |
+| [**updateInAppMessage**](DefaultApi.md#updateInAppMessage) | **PUT** /apps/{app_id}/in_app_messages/{in_app_message_id} | Update in-app message |
 | [**updateJourney**](DefaultApi.md#updateJourney) | **PATCH** /apps/{app_id}/journeys/{journey_id} | Update journey |
 | [**updateJourneyNode**](DefaultApi.md#updateJourneyNode) | **PATCH** /apps/{app_id}/journeys/{journey_id}/nodes/{node_id} | Update journey node |
 | [**updateLiveActivity**](DefaultApi.md#updateLiveActivity) | **POST** /apps/{app_id}/live_activities/{activity_id}/notifications | Update a Live Activity via Push |
@@ -59,6 +63,9 @@ All URIs are relative to *https://api.onesignal.com*
 | [**updateTemplate**](DefaultApi.md#updateTemplate) | **PATCH** /templates/{template_id} | Update template |
 | [**updateUser**](DefaultApi.md#updateUser) | **PATCH** /apps/{app_id}/users/by/{alias_label}/{alias_id} |  |
 | [**viewApiKeys**](DefaultApi.md#viewApiKeys) | **GET** /apps/{app_id}/auth/tokens | View API keys |
+| [**viewInAppMessage**](DefaultApi.md#viewInAppMessage) | **GET** /apps/{app_id}/in_app_messages/{in_app_message_id} | View in-app message |
+| [**viewInAppMessageStats**](DefaultApi.md#viewInAppMessageStats) | **GET** /apps/{app_id}/in_app_messages/{in_app_message_id}/stats | View in-app message stats |
+| [**viewInAppMessages**](DefaultApi.md#viewInAppMessages) | **GET** /apps/{app_id}/in_app_messages | View in-app messages |
 | [**viewJourney**](DefaultApi.md#viewJourney) | **GET** /apps/{app_id}/journeys/{journey_id} | View journey |
 | [**viewJourneyStats**](DefaultApi.md#viewJourneyStats) | **GET** /apps/{app_id}/journeys/{journey_id}/stats | View journey stats |
 | [**viewJourneys**](DefaultApi.md#viewJourneys) | **GET** /apps/{app_id}/journeys | View journeys |
@@ -651,6 +658,84 @@ public class Example {
 | **429** | Rate Limit Exceeded |  -  |
 | **0** | Unexpected error |  -  |
 
+<a name="createInAppMessage"></a>
+# **createInAppMessage**
+> InAppMessageIdResponse createInAppMessage(appId, createInAppMessageRequest)
+
+Create in-app message
+
+Create a custom HTML in-app message with a schedule, audience, and triggers. Returns the &#x60;id&#x60; of the new in-app message. The in-app message is shown full screen with no margin.
+
+### Example
+```java
+// Import classes:
+import java.util.Arrays;
+import java.util.List;
+import com.onesignal.client.ApiClient;
+import com.onesignal.client.ApiException;
+import com.onesignal.client.Configuration;
+import com.onesignal.client.auth.*;
+import com.onesignal.client.model.*;
+import com.onesignal.client.api.DefaultApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.onesignal.com");
+    
+    // Configure HTTP bearer authorization: rest_api_key
+    HttpBearerAuth rest_api_key = (HttpBearerAuth) defaultClient.getAuthentication("rest_api_key");
+    rest_api_key.setBearerToken("YOUR_REST_API_KEY");
+
+    DefaultApi apiInstance = new DefaultApi(defaultClient);
+    String appId = "YOUR_APP_ID"; // String | Your OneSignal App ID in UUID v4 format.
+    CreateInAppMessageRequest createInAppMessageRequest = new CreateInAppMessageRequest().isDraft(false).inAppMessage(new CreateInAppMessageInput().name("YOUR_IN_APP_MESSAGE_NAME").displayDuration(1).html("YOUR_HTML")); // CreateInAppMessageRequest | 
+    try {
+      InAppMessageIdResponse result = apiInstance.createInAppMessage(appId, createInAppMessageRequest);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling DefaultApi#createInAppMessage");
+      System.err.println("Status code: " + e.getCode());
+      // getErrorMessages() flattens any error-envelope shape to a List<String>;
+      // the raw body remains on getResponseBody().
+      System.err.println("Error messages: " + e.getErrorMessages());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **appId** | **String**| Your OneSignal App ID in UUID v4 format. | |
+| **createInAppMessageRequest** | [**CreateInAppMessageRequest**](CreateInAppMessageRequest.md)|  | |
+
+### Return type
+
+[**InAppMessageIdResponse**](InAppMessageIdResponse.md)
+
+### Authorization
+
+[rest_api_key](https://github.com/OneSignal/onesignal-java-api#configuration)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Bad Request |  -  |
+| **403** | Forbidden |  -  |
+| **429** | Rate Limit Exceeded |  -  |
+| **0** | Unexpected error |  -  |
+
 <a name="createJourney"></a>
 # **createJourney**
 > Journey createJourney(appId, createJourneyRequest)
@@ -726,6 +811,7 @@ public class Example {
 | **201** | Created |  -  |
 | **400** | Bad Request |  -  |
 | **403** | Forbidden |  -  |
+| **422** | Unprocessable Entity. The error code journey-too-deeply-nested means that the journey nests branching steps too deeply for the API to represent. Use the dashboard to view or edit the journey. |  -  |
 | **429** | Rate Limit Exceeded |  -  |
 | **0** | Unexpected error |  -  |
 
@@ -1383,6 +1469,84 @@ public class Example {
 | **400** | Bad Request |  -  |
 | **0** | Unexpected error |  -  |
 
+<a name="deleteInAppMessage"></a>
+# **deleteInAppMessage**
+> InAppMessageDeleteResponse deleteInAppMessage(appId, inAppMessageId)
+
+Delete in-app message
+
+Permanently delete an in-app message by its UUID. Deletion cannot be undone. An in-app message used by a Journey cannot be deleted.
+
+### Example
+```java
+// Import classes:
+import java.util.Arrays;
+import java.util.List;
+import com.onesignal.client.ApiClient;
+import com.onesignal.client.ApiException;
+import com.onesignal.client.Configuration;
+import com.onesignal.client.auth.*;
+import com.onesignal.client.model.*;
+import com.onesignal.client.api.DefaultApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.onesignal.com");
+    
+    // Configure HTTP bearer authorization: rest_api_key
+    HttpBearerAuth rest_api_key = (HttpBearerAuth) defaultClient.getAuthentication("rest_api_key");
+    rest_api_key.setBearerToken("YOUR_REST_API_KEY");
+
+    DefaultApi apiInstance = new DefaultApi(defaultClient);
+    String appId = "YOUR_APP_ID"; // String | Your OneSignal App ID in UUID v4 format.
+    String inAppMessageId = "YOUR_IN_APP_MESSAGE_ID"; // String | UUID of the in-app message to delete.
+    try {
+      InAppMessageDeleteResponse result = apiInstance.deleteInAppMessage(appId, inAppMessageId);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling DefaultApi#deleteInAppMessage");
+      System.err.println("Status code: " + e.getCode());
+      // getErrorMessages() flattens any error-envelope shape to a List<String>;
+      // the raw body remains on getResponseBody().
+      System.err.println("Error messages: " + e.getErrorMessages());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **appId** | **String**| Your OneSignal App ID in UUID v4 format. | |
+| **inAppMessageId** | **String**| UUID of the in-app message to delete. | |
+
+### Return type
+
+[**InAppMessageDeleteResponse**](InAppMessageDeleteResponse.md)
+
+### Authorization
+
+[rest_api_key](https://github.com/OneSignal/onesignal-java-api#configuration)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Bad Request |  -  |
+| **404** | Not Found |  -  |
+| **429** | Rate Limit Exceeded |  -  |
+| **0** | Unexpected error |  -  |
+
 <a name="deleteJourney"></a>
 # **deleteJourney**
 > GenericSuccessBoolResponse deleteJourney(appId, journeyId)
@@ -1851,6 +2015,7 @@ public class Example {
 | **400** | Bad Request |  -  |
 | **403** | Forbidden |  -  |
 | **404** | Not Found |  -  |
+| **422** | Unprocessable Entity. The error code journey-too-deeply-nested means that the journey nests branching steps too deeply for the API to represent. Use the dashboard to view or edit the journey. |  -  |
 | **429** | Rate Limit Exceeded |  -  |
 | **0** | Unexpected error |  -  |
 
@@ -3364,6 +3529,87 @@ public class Example {
 | **429** | Rate Limit Exceeded |  -  |
 | **0** | Unexpected error |  -  |
 
+<a name="pauseOrResumeInAppMessage"></a>
+# **pauseOrResumeInAppMessage**
+> InAppMessageStatusResponse pauseOrResumeInAppMessage(appId, inAppMessageId, setInAppMessageEnabledRequest)
+
+Pause or resume in-app message
+
+Pause or resume delivery of an in-app message without changing its content. A paused in-app message is not shown to anyone.
+
+### Example
+```java
+// Import classes:
+import java.util.Arrays;
+import java.util.List;
+import com.onesignal.client.ApiClient;
+import com.onesignal.client.ApiException;
+import com.onesignal.client.Configuration;
+import com.onesignal.client.auth.*;
+import com.onesignal.client.model.*;
+import com.onesignal.client.api.DefaultApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.onesignal.com");
+    
+    // Configure HTTP bearer authorization: rest_api_key
+    HttpBearerAuth rest_api_key = (HttpBearerAuth) defaultClient.getAuthentication("rest_api_key");
+    rest_api_key.setBearerToken("YOUR_REST_API_KEY");
+
+    DefaultApi apiInstance = new DefaultApi(defaultClient);
+    String appId = "YOUR_APP_ID"; // String | Your OneSignal App ID in UUID v4 format.
+    String inAppMessageId = "YOUR_IN_APP_MESSAGE_ID"; // String | UUID of the in-app message to pause or resume.
+    SetInAppMessageEnabledRequest setInAppMessageEnabledRequest = new SetInAppMessageEnabledRequest().enabled(false); // SetInAppMessageEnabledRequest | 
+    try {
+      InAppMessageStatusResponse result = apiInstance.pauseOrResumeInAppMessage(appId, inAppMessageId, setInAppMessageEnabledRequest);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling DefaultApi#pauseOrResumeInAppMessage");
+      System.err.println("Status code: " + e.getCode());
+      // getErrorMessages() flattens any error-envelope shape to a List<String>;
+      // the raw body remains on getResponseBody().
+      System.err.println("Error messages: " + e.getErrorMessages());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **appId** | **String**| Your OneSignal App ID in UUID v4 format. | |
+| **inAppMessageId** | **String**| UUID of the in-app message to pause or resume. | |
+| **setInAppMessageEnabledRequest** | [**SetInAppMessageEnabledRequest**](SetInAppMessageEnabledRequest.md)|  | |
+
+### Return type
+
+[**InAppMessageStatusResponse**](InAppMessageStatusResponse.md)
+
+### Authorization
+
+[rest_api_key](https://github.com/OneSignal/onesignal-java-api#configuration)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Bad Request |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Not Found |  -  |
+| **429** | Rate Limit Exceeded |  -  |
+| **0** | Unexpected error |  -  |
+
 <a name="rotateApiKey"></a>
 # **rotateApiKey**
 > CreateApiKeyResponse rotateApiKey(appId, tokenId)
@@ -3834,6 +4080,89 @@ public class Example {
 | **429** | Rate Limit Exceeded |  -  |
 | **0** | Unexpected error |  -  |
 
+<a name="updateInAppMessage"></a>
+# **updateInAppMessage**
+> InAppMessageIdResponse updateInAppMessage(appId, inAppMessageId, updateInAppMessageRequest)
+
+Update in-app message
+
+Replace a custom HTML in-app message&#39;s definition. An update replaces the whole in-app message and is not a patch: &#x60;html&#x60;, &#x60;start_time&#x60;, &#x60;end_time&#x60;, and &#x60;triggers&#x60; are required on every request. Read the in-app message with View in-app message first and send the stored values back for anything you are not changing.
+
+### Example
+```java
+// Import classes:
+import java.util.Arrays;
+import java.util.List;
+import com.onesignal.client.ApiClient;
+import com.onesignal.client.ApiException;
+import com.onesignal.client.Configuration;
+import com.onesignal.client.auth.*;
+import com.onesignal.client.model.*;
+import com.onesignal.client.api.DefaultApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.onesignal.com");
+    
+    // Configure HTTP bearer authorization: rest_api_key
+    HttpBearerAuth rest_api_key = (HttpBearerAuth) defaultClient.getAuthentication("rest_api_key");
+    rest_api_key.setBearerToken("YOUR_REST_API_KEY");
+
+    DefaultApi apiInstance = new DefaultApi(defaultClient);
+    String appId = "YOUR_APP_ID"; // String | Your OneSignal App ID in UUID v4 format.
+    String inAppMessageId = "YOUR_IN_APP_MESSAGE_ID"; // String | UUID of the in-app message to update.
+    UpdateInAppMessageRequest updateInAppMessageRequest = new UpdateInAppMessageRequest().isDraft(false).inAppMessage(new UpdateInAppMessageInput().name("YOUR_IN_APP_MESSAGE_NAME").displayDuration(1).html("YOUR_HTML").startTime("YOUR_START_TIME").endTime("YOUR_END_TIME").triggers(Arrays.asList(new InAppMessageTriggerSet().conditions(Arrays.asList(new InAppMessageTriggerCondition().kind(InAppMessageTriggerCondition.KindEnum.CUSTOM).operator(InAppMessageTriggerCondition.OperatorEnum.GREATER)))))); // UpdateInAppMessageRequest | 
+    try {
+      InAppMessageIdResponse result = apiInstance.updateInAppMessage(appId, inAppMessageId, updateInAppMessageRequest);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling DefaultApi#updateInAppMessage");
+      System.err.println("Status code: " + e.getCode());
+      // getErrorMessages() flattens any error-envelope shape to a List<String>;
+      // the raw body remains on getResponseBody().
+      System.err.println("Error messages: " + e.getErrorMessages());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **appId** | **String**| Your OneSignal App ID in UUID v4 format. | |
+| **inAppMessageId** | **String**| UUID of the in-app message to update. | |
+| **updateInAppMessageRequest** | [**UpdateInAppMessageRequest**](UpdateInAppMessageRequest.md)|  | |
+
+### Return type
+
+[**InAppMessageIdResponse**](InAppMessageIdResponse.md)
+
+### Authorization
+
+[rest_api_key](https://github.com/OneSignal/onesignal-java-api#configuration)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Bad Request |  -  |
+| **403** | Forbidden |  -  |
+| **404** | Not Found |  -  |
+| **409** | Conflict |  -  |
+| **422** | Unprocessable Entity |  -  |
+| **429** | Rate Limit Exceeded |  -  |
+| **0** | Unexpected error |  -  |
+
 <a name="updateJourney"></a>
 # **updateJourney**
 > Journey updateJourney(appId, journeyId, updateJourneyRequest)
@@ -3913,7 +4242,7 @@ public class Example {
 | **403** | Forbidden |  -  |
 | **404** | Not Found |  -  |
 | **409** | Conflict |  -  |
-| **422** | Unprocessable Entity |  -  |
+| **422** | Unprocessable Entity. Error codes include journey-too-deeply-nested, which means that the journey nests branching steps too deeply for the API to represent. Use the dashboard to view or edit the journey. |  -  |
 | **429** | Rate Limit Exceeded |  -  |
 | **0** | Unexpected error |  -  |
 
@@ -3998,7 +4327,7 @@ public class Example {
 | **403** | Forbidden |  -  |
 | **404** | Not Found |  -  |
 | **409** | Conflict |  -  |
-| **422** | Unprocessable Entity |  -  |
+| **422** | Unprocessable Entity. Error codes include journey-too-deeply-nested, which means that the journey nests branching steps too deeply for the API to represent. Use the dashboard to view or edit the journey. |  -  |
 | **429** | Rate Limit Exceeded |  -  |
 | **0** | Unexpected error |  -  |
 
@@ -4557,6 +4886,254 @@ public class Example {
 | **400** | Bad Request |  -  |
 | **0** | Unexpected error |  -  |
 
+<a name="viewInAppMessage"></a>
+# **viewInAppMessage**
+> InAppMessageDetailResponse viewInAppMessage(appId, inAppMessageId)
+
+View in-app message
+
+Retrieve a single in-app message by its UUID, including its HTML, schedule, audience, triggers, and redisplay settings.
+
+### Example
+```java
+// Import classes:
+import java.util.Arrays;
+import java.util.List;
+import com.onesignal.client.ApiClient;
+import com.onesignal.client.ApiException;
+import com.onesignal.client.Configuration;
+import com.onesignal.client.auth.*;
+import com.onesignal.client.model.*;
+import com.onesignal.client.api.DefaultApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.onesignal.com");
+    
+    // Configure HTTP bearer authorization: rest_api_key
+    HttpBearerAuth rest_api_key = (HttpBearerAuth) defaultClient.getAuthentication("rest_api_key");
+    rest_api_key.setBearerToken("YOUR_REST_API_KEY");
+
+    DefaultApi apiInstance = new DefaultApi(defaultClient);
+    String appId = "YOUR_APP_ID"; // String | Your OneSignal App ID in UUID v4 format.
+    String inAppMessageId = "YOUR_IN_APP_MESSAGE_ID"; // String | UUID of the in-app message to retrieve.
+    try {
+      InAppMessageDetailResponse result = apiInstance.viewInAppMessage(appId, inAppMessageId);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling DefaultApi#viewInAppMessage");
+      System.err.println("Status code: " + e.getCode());
+      // getErrorMessages() flattens any error-envelope shape to a List<String>;
+      // the raw body remains on getResponseBody().
+      System.err.println("Error messages: " + e.getErrorMessages());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **appId** | **String**| Your OneSignal App ID in UUID v4 format. | |
+| **inAppMessageId** | **String**| UUID of the in-app message to retrieve. | |
+
+### Return type
+
+[**InAppMessageDetailResponse**](InAppMessageDetailResponse.md)
+
+### Authorization
+
+[rest_api_key](https://github.com/OneSignal/onesignal-java-api#configuration)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Bad Request |  -  |
+| **404** | Not Found |  -  |
+| **429** | Rate Limit Exceeded |  -  |
+| **0** | Unexpected error |  -  |
+
+<a name="viewInAppMessageStats"></a>
+# **viewInAppMessageStats**
+> InAppMessageStatsResponse viewInAppMessageStats(appId, inAppMessageId, groupBy, clickType, pageNames, elementNames, showDeletedPages, showDeletedElements)
+
+View in-app message stats
+
+Retrieve all-time impression and click totals for an in-app message. Without &#x60;group_by&#x60; the response is one row for the whole in-app message. With &#x60;group_by&#x60; it is one row per page, per clickable element, or per combination of the two.
+
+### Example
+```java
+// Import classes:
+import java.util.Arrays;
+import java.util.List;
+import com.onesignal.client.ApiClient;
+import com.onesignal.client.ApiException;
+import com.onesignal.client.Configuration;
+import com.onesignal.client.auth.*;
+import com.onesignal.client.model.*;
+import com.onesignal.client.api.DefaultApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.onesignal.com");
+    
+    // Configure HTTP bearer authorization: rest_api_key
+    HttpBearerAuth rest_api_key = (HttpBearerAuth) defaultClient.getAuthentication("rest_api_key");
+    rest_api_key.setBearerToken("YOUR_REST_API_KEY");
+
+    DefaultApi apiInstance = new DefaultApi(defaultClient);
+    String appId = "YOUR_APP_ID"; // String | Your OneSignal App ID in UUID v4 format.
+    String inAppMessageId = "YOUR_IN_APP_MESSAGE_ID"; // String | UUID of the in-app message to retrieve stats for.
+    List<String> groupBy = Arrays.asList(); // List<String> | Dimensions each row is grouped by: `page_name`, `element_name`, or both, comma-separated. Omit for a single row of totals for the whole in-app message.
+    String clickType = "all"; // String | Which clicks the `clicks` field counts. `all` counts every click. `first` counts only the first click a user makes on the in-app message. Later clicks on any element are not counted.
+    List<String> pageNames = Arrays.asList(); // List<String> | Only include these pages, comma-separated. Requires `page_name` in `group_by`.
+    List<String> elementNames = Arrays.asList(); // List<String> | Only include these clickable elements, comma-separated. For custom HTML in-app messages, element names are the `data-onesignal-unique-label` values. Requires `element_name` in `group_by`.
+    Boolean showDeletedPages = false; // Boolean | Include pages that have been removed from the in-app message. No effect without `group_by`.
+    Boolean showDeletedElements = false; // Boolean | Include clickable elements that have been removed from the in-app message. No effect without `group_by`.
+    try {
+      InAppMessageStatsResponse result = apiInstance.viewInAppMessageStats(appId, inAppMessageId, groupBy, clickType, pageNames, elementNames, showDeletedPages, showDeletedElements);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling DefaultApi#viewInAppMessageStats");
+      System.err.println("Status code: " + e.getCode());
+      // getErrorMessages() flattens any error-envelope shape to a List<String>;
+      // the raw body remains on getResponseBody().
+      System.err.println("Error messages: " + e.getErrorMessages());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **appId** | **String**| Your OneSignal App ID in UUID v4 format. | |
+| **inAppMessageId** | **String**| UUID of the in-app message to retrieve stats for. | |
+| **groupBy** | [**List&lt;String&gt;**](String.md)| Dimensions each row is grouped by: &#x60;page_name&#x60;, &#x60;element_name&#x60;, or both, comma-separated. Omit for a single row of totals for the whole in-app message. | [optional] [enum: page_name, element_name] |
+| **clickType** | **String**| Which clicks the &#x60;clicks&#x60; field counts. &#x60;all&#x60; counts every click. &#x60;first&#x60; counts only the first click a user makes on the in-app message. Later clicks on any element are not counted. | [optional] [default to all] [enum: all, first] |
+| **pageNames** | [**List&lt;String&gt;**](String.md)| Only include these pages, comma-separated. Requires &#x60;page_name&#x60; in &#x60;group_by&#x60;. | [optional] |
+| **elementNames** | [**List&lt;String&gt;**](String.md)| Only include these clickable elements, comma-separated. For custom HTML in-app messages, element names are the &#x60;data-onesignal-unique-label&#x60; values. Requires &#x60;element_name&#x60; in &#x60;group_by&#x60;. | [optional] |
+| **showDeletedPages** | **Boolean**| Include pages that have been removed from the in-app message. No effect without &#x60;group_by&#x60;. | [optional] [default to false] |
+| **showDeletedElements** | **Boolean**| Include clickable elements that have been removed from the in-app message. No effect without &#x60;group_by&#x60;. | [optional] [default to false] |
+
+### Return type
+
+[**InAppMessageStatsResponse**](InAppMessageStatsResponse.md)
+
+### Authorization
+
+[rest_api_key](https://github.com/OneSignal/onesignal-java-api#configuration)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Bad Request |  -  |
+| **404** | Not Found |  -  |
+| **429** | Rate Limit Exceeded |  -  |
+| **0** | Unexpected error |  -  |
+
+<a name="viewInAppMessages"></a>
+# **viewInAppMessages**
+> InAppMessageListResponse viewInAppMessages(appId, limit, offset)
+
+View in-app messages
+
+Retrieve a paginated list of the in-app messages in an app, newest first. Each in-app message is returned in a summary representation; use View in-app message for the HTML, targeting, and triggers.
+
+### Example
+```java
+// Import classes:
+import java.util.Arrays;
+import java.util.List;
+import com.onesignal.client.ApiClient;
+import com.onesignal.client.ApiException;
+import com.onesignal.client.Configuration;
+import com.onesignal.client.auth.*;
+import com.onesignal.client.model.*;
+import com.onesignal.client.api.DefaultApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.onesignal.com");
+    
+    // Configure HTTP bearer authorization: rest_api_key
+    HttpBearerAuth rest_api_key = (HttpBearerAuth) defaultClient.getAuthentication("rest_api_key");
+    rest_api_key.setBearerToken("YOUR_REST_API_KEY");
+
+    DefaultApi apiInstance = new DefaultApi(defaultClient);
+    String appId = "YOUR_APP_ID"; // String | Your OneSignal App ID in UUID v4 format.
+    Integer limit = 20; // Integer | In-app messages per page, up to `20`. A larger value returns `20`. A value below `1` also returns `20`.
+    Integer offset = 0; // Integer | Number of in-app messages to skip.
+    try {
+      InAppMessageListResponse result = apiInstance.viewInAppMessages(appId, limit, offset);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling DefaultApi#viewInAppMessages");
+      System.err.println("Status code: " + e.getCode());
+      // getErrorMessages() flattens any error-envelope shape to a List<String>;
+      // the raw body remains on getResponseBody().
+      System.err.println("Error messages: " + e.getErrorMessages());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **appId** | **String**| Your OneSignal App ID in UUID v4 format. | |
+| **limit** | **Integer**| In-app messages per page, up to &#x60;20&#x60;. A larger value returns &#x60;20&#x60;. A value below &#x60;1&#x60; also returns &#x60;20&#x60;. | [optional] [default to 20] |
+| **offset** | **Integer**| Number of in-app messages to skip. | [optional] [default to 0] |
+
+### Return type
+
+[**InAppMessageListResponse**](InAppMessageListResponse.md)
+
+### Authorization
+
+[rest_api_key](https://github.com/OneSignal/onesignal-java-api#configuration)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **400** | Bad Request |  -  |
+| **403** | Forbidden |  -  |
+| **429** | Rate Limit Exceeded |  -  |
+| **0** | Unexpected error |  -  |
+
 <a name="viewJourney"></a>
 # **viewJourney**
 > Journey viewJourney(appId, journeyId)
@@ -4631,6 +5208,7 @@ public class Example {
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
 | **404** | Not Found |  -  |
+| **422** | Unprocessable Entity. The error code journey-too-deeply-nested means that the journey nests branching steps too deeply for the API to represent. Use the dashboard to view or edit the journey. |  -  |
 | **429** | Rate Limit Exceeded |  -  |
 | **0** | Unexpected error |  -  |
 
