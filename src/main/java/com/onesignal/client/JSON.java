@@ -149,6 +149,7 @@ public class JSON {
             .registerTypeAdapterFactory(new com.onesignal.client.model.EstimateNotificationRecipientsRequestAllOf.CustomTypeAdapterFactory())
             .registerTypeAdapterFactory(new com.onesignal.client.model.EstimateNotificationRecipientsSuccessResponse.CustomTypeAdapterFactory())
             .registerTypeAdapterFactory(new com.onesignal.client.model.ExportEventsSuccessResponse.CustomTypeAdapterFactory())
+            .registerTypeAdapterFactory(new com.onesignal.client.model.ExportSubscriptionsFilter.CustomTypeAdapterFactory())
             .registerTypeAdapterFactory(new com.onesignal.client.model.ExportSubscriptionsRequestBody.CustomTypeAdapterFactory())
             .registerTypeAdapterFactory(new com.onesignal.client.model.ExportSubscriptionsSuccessResponse.CustomTypeAdapterFactory())
             .registerTypeAdapterFactory(new com.onesignal.client.model.Filter.CustomTypeAdapterFactory())
