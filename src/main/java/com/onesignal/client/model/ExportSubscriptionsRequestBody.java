@@ -19,6 +19,7 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import com.onesignal.client.model.ExportSubscriptionsFilter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
@@ -73,6 +74,10 @@ public class ExportSubscriptionsRequestBody {
   public static final String SERIALIZED_NAME_INCLUDE_UNSUBSCRIBED = "include_unsubscribed";
   @SerializedName(SERIALIZED_NAME_INCLUDE_UNSUBSCRIBED)
   private Boolean includeUnsubscribed;
+
+  public static final String SERIALIZED_NAME_SUBSCRIPTION_FILTERS = "subscription_filters";
+  @SerializedName(SERIALIZED_NAME_SUBSCRIPTION_FILTERS)
+  private List<ExportSubscriptionsFilter> subscriptionFilters = null;
 
   public ExportSubscriptionsRequestBody() { 
   }
@@ -184,11 +189,11 @@ public class ExportSubscriptionsRequestBody {
   }
 
    /**
-   * Set to true to include unsubscribed subscriptions in the export. Defaults to false when segment_id or segment_name is provided, so segment-filtered exports only return subscribed subscriptions. Defaults to true when no segment is provided.
+   * Set to true to include unsubscribed subscriptions in the export. Defaults to false when segment_id or segment_name is provided, so segment-filtered exports only return subscribed subscriptions. Defaults to true when no segment is provided. Cannot be sent with a subscription_status filter in subscription_filters.
    * @return includeUnsubscribed
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "Set to true to include unsubscribed subscriptions in the export. Defaults to false when segment_id or segment_name is provided, so segment-filtered exports only return subscribed subscriptions. Defaults to true when no segment is provided.")
+  @ApiModelProperty(value = "Set to true to include unsubscribed subscriptions in the export. Defaults to false when segment_id or segment_name is provided, so segment-filtered exports only return subscribed subscriptions. Defaults to true when no segment is provided. Cannot be sent with a subscription_status filter in subscription_filters.")
 
   public Boolean getIncludeUnsubscribed() {
     return includeUnsubscribed;
@@ -197,6 +202,37 @@ public class ExportSubscriptionsRequestBody {
 
   public void setIncludeUnsubscribed(Boolean includeUnsubscribed) {
     this.includeUnsubscribed = includeUnsubscribed;
+  }
+
+
+  public ExportSubscriptionsRequestBody subscriptionFilters(List<ExportSubscriptionsFilter> subscriptionFilters) {
+    
+    this.subscriptionFilters = subscriptionFilters;
+    return this;
+  }
+
+  public ExportSubscriptionsRequestBody addSubscriptionFiltersItem(ExportSubscriptionsFilter subscriptionFiltersItem) {
+    if (this.subscriptionFilters == null) {
+      this.subscriptionFilters = new ArrayList<>();
+    }
+    this.subscriptionFilters.add(subscriptionFiltersItem);
+    return this;
+  }
+
+   /**
+   * Filters that choose which Subscriptions of the segment&#39;s users are exported. A Subscription is exported only when it matches every filter. Requires segment_id or segment_name, and user-based segmentation enabled for the app.
+   * @return subscriptionFilters
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "Filters that choose which Subscriptions of the segment's users are exported. A Subscription is exported only when it matches every filter. Requires segment_id or segment_name, and user-based segmentation enabled for the app.")
+
+  public List<ExportSubscriptionsFilter> getSubscriptionFilters() {
+    return subscriptionFilters;
+  }
+
+
+  public void setSubscriptionFilters(List<ExportSubscriptionsFilter> subscriptionFilters) {
+    this.subscriptionFilters = subscriptionFilters;
   }
 
 
@@ -214,7 +250,8 @@ public class ExportSubscriptionsRequestBody {
         Objects.equals(this.lastActiveSince, exportSubscriptionsRequestBody.lastActiveSince) &&
         Objects.equals(this.segmentName, exportSubscriptionsRequestBody.segmentName) &&
         Objects.equals(this.segmentId, exportSubscriptionsRequestBody.segmentId) &&
-        Objects.equals(this.includeUnsubscribed, exportSubscriptionsRequestBody.includeUnsubscribed);
+        Objects.equals(this.includeUnsubscribed, exportSubscriptionsRequestBody.includeUnsubscribed) &&
+        Objects.equals(this.subscriptionFilters, exportSubscriptionsRequestBody.subscriptionFilters);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -223,7 +260,7 @@ public class ExportSubscriptionsRequestBody {
 
   @Override
   public int hashCode() {
-    return Objects.hash(extraFields, lastActiveSince, segmentName, segmentId, includeUnsubscribed);
+    return Objects.hash(extraFields, lastActiveSince, segmentName, segmentId, includeUnsubscribed, subscriptionFilters);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -242,6 +279,7 @@ public class ExportSubscriptionsRequestBody {
     sb.append("    segmentName: ").append(toIndentedString(segmentName)).append("\n");
     sb.append("    segmentId: ").append(toIndentedString(segmentId)).append("\n");
     sb.append("    includeUnsubscribed: ").append(toIndentedString(includeUnsubscribed)).append("\n");
+    sb.append("    subscriptionFilters: ").append(toIndentedString(subscriptionFilters)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -269,6 +307,7 @@ public class ExportSubscriptionsRequestBody {
     openapiFields.add("segment_name");
     openapiFields.add("segment_id");
     openapiFields.add("include_unsubscribed");
+    openapiFields.add("subscription_filters");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
