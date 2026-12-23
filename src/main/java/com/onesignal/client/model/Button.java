@@ -63,6 +63,10 @@ public class Button {
   @SerializedName(SERIALIZED_NAME_ICON)
   private String icon;
 
+  public static final String SERIALIZED_NAME_ICON_TYPE = "icon_type";
+  @SerializedName(SERIALIZED_NAME_ICON_TYPE)
+  private String iconType;
+
   public Button() { 
   }
 
@@ -135,6 +139,29 @@ public class Button {
   }
 
 
+  public Button iconType(String iconType) {
+    
+    this.iconType = iconType;
+    return this;
+  }
+
+   /**
+   * iOS 15+ only. Whether icon names a template image bundled in your app (custom) or an SF Symbol (system). Use custom or system. Defaults to custom when icon is set.
+   * @return iconType
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "iOS 15+ only. Whether icon names a template image bundled in your app (custom) or an SF Symbol (system). Use custom or system. Defaults to custom when icon is set.")
+
+  public String getIconType() {
+    return iconType;
+  }
+
+
+  public void setIconType(String iconType) {
+    this.iconType = iconType;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -147,12 +174,13 @@ public class Button {
     Button button = (Button) o;
     return Objects.equals(this.id, button.id) &&
         Objects.equals(this.text, button.text) &&
-        Objects.equals(this.icon, button.icon);
+        Objects.equals(this.icon, button.icon) &&
+        Objects.equals(this.iconType, button.iconType);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, text, icon);
+    return Objects.hash(id, text, icon, iconType);
   }
 
   @Override
@@ -162,6 +190,7 @@ public class Button {
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    text: ").append(toIndentedString(text)).append("\n");
     sb.append("    icon: ").append(toIndentedString(icon)).append("\n");
+    sb.append("    iconType: ").append(toIndentedString(iconType)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -187,6 +216,7 @@ public class Button {
     openapiFields.add("id");
     openapiFields.add("text");
     openapiFields.add("icon");
+    openapiFields.add("icon_type");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
