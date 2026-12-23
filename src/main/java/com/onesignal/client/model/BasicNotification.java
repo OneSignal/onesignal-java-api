@@ -3202,11 +3202,11 @@ public class BasicNotification {
   }
 
    /**
-   * Channel: Email The name the email is from. If not specified, will default to \&quot;from name\&quot; set in the OneSignal Dashboard Email Settings. 
+   * Channel: Email The name the email is sent from. Defaults to the Sender Name in the OneSignal Dashboard Email Settings. Supports Message Personalization (Liquid). 
    * @return emailFromName
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "Channel: Email The name the email is from. If not specified, will default to \"from name\" set in the OneSignal Dashboard Email Settings. ")
+  @ApiModelProperty(value = "Channel: Email The name the email is sent from. Defaults to the Sender Name in the OneSignal Dashboard Email Settings. Supports Message Personalization (Liquid). ")
 
   public String getEmailFromName() {
     return emailFromName;
